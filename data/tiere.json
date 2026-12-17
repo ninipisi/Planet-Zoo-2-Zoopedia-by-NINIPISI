@@ -2556,23 +2556,23 @@
     },
     {
      "text": "Albino: Weißes Fell und rosafarbene Haut",
-     "img": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/e01b43c9/Meerkat_headshot_Erythristic.png",
+     "img": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/e01b43c9/Meerkat_headshot_Leucistic.png",
      "texts": {
       "en": "Albino: White fur and pink skin",
       "fr": "Albinos : fourrure blanche et peau rose",
-      "it": "Albinismo: pelle rosa con pelliccia bianca",
+      "it": "Albinismo: pelliccia bianca e pelle rosa",
       "es": "Albino: pelaje blanco y piel rosada",
       "cs": "Albín: Bílá srst a růžová kůže",
       "da": "Albino: Hvid pels og lyserød hud",
       "nl": "Albino: Witte vacht en roze huid",
       "ja": "アルビノ: 白色の被毛とピンクの皮膚",
-      "ko": "알비노: 흰 털과 분홍색 피부",
+      "ko": "알비노: 흰색 모피와 분홍색 피부",
       "pl": "Albinos: Białe futro i różowa skóra",
       "pt-BR": "Albino: pelo branco e pele rosa",
       "ru": "Альбинос: Белый мех и розовая кожа",
-      "zh-CN": "白化：白色毛发和粉色皮肤",
-      "th": "เผือก: ขนสีขาวและผิวสีชมพู",
-      "zh-TW": "白化：白色毛髮和粉色皮膚"
+      "zh-CN": "白化：白色毛皮和粉色皮肤",
+      "th": "เผือก: ขนสีขาวและผิวหนังสีชมพู",
+      "zh-TW": "白化：白色毛皮和粉色皮膚"
      }
     }
    ],
@@ -3957,157 +3957,6 @@
     "zh-CN": "蓝舌蜥",
     "th": "กิ้งก่าลิ้นน้ำเงิน",
     "zh-TW": "藍舌蜥"
-   }
-  },
-  {
-   "id": "gepard",
-   "name": "Gepard",
-   "sci": "Acinonyx jubatus",
-   "dlc": "base",
-   "gift": true,
-   "giftUpdate": "1.0.13",
-   "status": "vu",
-   "taxonomy": {
-    "class": "Mammalia",
-    "order": "Carnivora",
-    "family": "Felidae",
-    "genus": "Acinonyx"
-   },
-   "image": "gepard",
-   "types": [
-    "land"
-   ],
-   "roles": [
-    "predator"
-   ],
-   "continents": [
-    "africa",
-    "asia"
-   ],
-   "biomes": [
-    "desert",
-    "savannah"
-   ],
-   "tempMin": 14,
-   "tempMax": 41,
-   "area1": {
-    "shelter": 10,
-    "water": 0,
-    "deep": 0,
-    "climb": 0,
-    "land": 705,
-    "flight": 0
-   },
-   "area2": {
-    "shelter": 20,
-    "water": 0,
-    "deep": 0,
-    "climb": 0,
-    "land": 815,
-    "flight": 0
-   },
-   "fence": {
-    "climbProof": false,
-    "strength": 2,
-    "height": 3
-   },
-   "social": {
-    "min": 1,
-    "max": 2,
-    "maxMales": 1,
-    "maxFemales": 1,
-    "maleOnly": [
-     1,
-     3
-    ],
-    "femaleOnly": [
-     1,
-     1
-    ]
-   },
-   "walkthrough": false,
-   "lifecycle": {
-    "maturity": [
-     2,
-     "years"
-    ],
-    "sterility": [
-     15,
-     "years"
-    ],
-    "litter": [
-     1,
-     4
-    ],
-    "gestation": [
-     3,
-     "months"
-    ],
-    "interval": [
-     18,
-     "months"
-    ]
-   },
-   "morphs": [
-    {
-     "text": "Gepard ohne Zeichnung: blassgelbes Fell",
-     "img": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/59410c26/Cheetah_headshot_Albino.png",
-     "texts": {
-      "en": "Spotless cheetah: Pale yellow coat",
-      "fr": "Guépard sans tache : pelage jaune pâle",
-      "it": "Ghepardo senza macchie: manto giallo chiaro",
-      "es": "Guepardo sin manchas: pelaje amarillo pálido",
-      "cs": "Gepard bez skvrn: Světle žlutá srst",
-      "da": "Plettefri gepard: Lysegul pels",
-      "nl": "Ongevlekte jachtluipaard: Lichtgele vacht",
-      "ja": "無斑点のチーター: 薄黄色の毛皮",
-      "ko": "무늬 없는 치타: 옅은 노란색 털",
-      "pl": "Gepard bez cętek: Jasnożółte futro",
-      "pt-BR": "Guepardo sem pintas: pelagem amarelo-clara",
-      "ru": "Гепард без пятен: Бледно-жёлтый мех",
-      "zh-CN": "无斑点的猎豹：浅黄色毛皮",
-      "th": "เสือชีตาห์ไร้จุด: ขนสีเหลืองอ่อน",
-      "zh-TW": "無斑點的獵豹：淺黃色毛皮"
-     }
-    },
-    {
-     "text": "Königsgepard: Gelbes Fell mit großen schwarzen Flecken",
-     "img": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/59410c26/Cheetah_headshot_Erythristic.png",
-     "texts": {
-      "en": "King cheetah: Yellow coat with thick black markings",
-      "fr": "Guépard royal : pelage jaune avec de grosses taches noires",
-      "it": "Ghepardo reale: manto giallo con spessi segni neri",
-      "es": "Guepardo real: pelaje amarillo con grandes marcas negras",
-      "cs": "Královský gepard: Žlutá srst s velkými černými skvrnami",
-      "da": "Kongegepard: Gul pels med store sorte aftegninger",
-      "nl": "Koningsjachtluipaard: Gele vacht met grote zwarte vlekken",
-      "ja": "キングチーター: 黄色の毛皮に大きな黒い模様",
-      "ko": "킹치타: 굵은 검은 무늬가 있는 노란색 털",
-      "pl": "Gepard królewski: Żółte futro z dużymi czarnymi plamami",
-      "pt-BR": "Guepardo-rei: pelagem amarela com marcas pretas espessas",
-      "ru": "Королевский гепард: Жёлтый мех с крупными чёрными пятнами",
-      "zh-CN": "帝王猎豹：带有粗长黑色斑纹的黄色毛皮",
-      "th": "คิงชีตาห์: ขนสีเหลืองพร้อมลายสีดำขนาดใหญ่",
-      "zh-TW": "帝王獵豹：帶有粗長黑色斑紋的黃色毛皮"
-     }
-    }
-   ],
-   "names": {
-    "en": "Cheetah",
-    "fr": "Guépard",
-    "it": "Ghepardo",
-    "es": "Guepardo",
-    "cs": "gepard",
-    "da": "gepard",
-    "nl": "jachtluipaard",
-    "ja": "チーター",
-    "ko": "치타",
-    "pl": "gepard",
-    "pt-BR": "Guepardo",
-    "ru": "Гепард",
-    "zh-CN": "猎豹",
-    "th": "เสือชีตาห์",
-    "zh-TW": "獵豹"
    }
   },
   {
@@ -8673,24 +8522,24 @@
    },
    "morphs": [
     {
-     "text": "Leuzistisch: Blassgrau mit weißen Streifen",
-     "img": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/cfa1ec7a/Antelope_Nyala_headshot_Leucistic.png",
+     "text": "Weißer Nyala: Blassgrau mit weißen Streifen",
+     "img": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/cfa1ec7a/Antelope_Nyala_headshot_Albino.png",
      "texts": {
-      "en": "Leucistic: Pale grey with white stripes",
-      "fr": "Leucique : gris pâle à rayures blanches",
-      "it": "Leucismo: manto grigio chiaro con strisce bianche",
-      "es": "Leucístico: gris pálido con rayas blancas",
-      "cs": "Leucistický: Světle šedá s bílými pruhy",
-      "da": "Leucistisk: Lysegrå med hvide striber",
-      "nl": "Leucistisch: Lichtgrijs met witte strepen",
-      "ja": "リューシスティック: 白い縞模様が入った薄い灰色",
-      "ko": "백변종: 흰 줄무늬가 있는 옅은 회색",
-      "pl": "Leucystyczny: Jasnoszary z białymi paskami",
-      "pt-BR": "Leucismo: cinza-claro com listras brancas",
-      "ru": "Лейкистический: Светло-серый с белыми полосами",
-      "zh-CN": "白变：带有白色条纹的浅灰色毛皮",
-      "th": "ลิวซิสติก: สีเทาอ่อนพร้อมลายทางสีขาว",
-      "zh-TW": "白變：帶有白色條紋的淺灰色毛皮"
+      "en": "White nyala: Pale grey with white stripes",
+      "fr": "Nyala blanc : gris pâle à rayures blanches",
+      "it": "Nyala bianco: grigio chiaro con strisce bianche",
+      "es": "Niala blanco: gris pálido con rayas blancas",
+      "cs": "Bílá nyala: Světle šedá s bílými pruhy",
+      "da": "Hvid nyala: Lysegrå med hvide striber",
+      "nl": "Witte nyala: Lichtgrijs met witte strepen",
+      "ja": "白いニアラ: 白い縞模様が入った淡いグレー",
+      "ko": "흰 니알라: 흰 줄무늬가 있는 옅은 회색",
+      "pl": "Biała nyala: Jasnoszara z białymi pręgami",
+      "pt-BR": "Inhala branco: cinza-claro com faixas brancas",
+      "ru": "Белая ньяла: Светло-серая с белыми полосами",
+      "zh-CN": "白色安氏林羚：带有白色条纹的浅灰色",
+      "th": "นิยาลาขาว: สีเทาอ่อนพร้อมลายทางสีขาว",
+      "zh-TW": "白色安氏林羚：帶有白色條紋的淺灰色"
      }
     },
     {
@@ -9463,29 +9312,6 @@
      "months"
     ]
    },
-   "morphs": [
-    {
-     "text": "Saisonales Fell: Die Fellfarbe wechselt mit den Jahreszeiten – im Winter dichteres, dunkleres Fell",
-     "img": "assets/farbmorphen/Horse_Przewalski_saisonal_Winter.webp",
-     "texts": {
-      "en": "Seasonal coat: The coat colour changes with the seasons – thicker, darker coat in winter",
-      "fr": "Pelage saisonnier : la couleur du pelage change au fil des saisons – pelage plus épais et plus foncé en hiver",
-      "it": "Manto stagionale: il colore del manto cambia con le stagioni – in inverno più folto e più scuro",
-      "es": "Pelaje estacional: el color del pelaje cambia con las estaciones; en invierno, más denso y oscuro",
-      "cs": "Sezónní srst: Barva srsti se mění s ročními obdobími – v zimě hustší a tmavší srst",
-      "da": "Sæsonpels: Pelsfarven skifter med årstiderne – tættere og mørkere pels om vinteren",
-      "nl": "Seizoensvacht: De vachtkleur verandert met de seizoenen – in de winter een dichtere, donkerdere vacht",
-      "ja": "季節の毛皮: 季節によって毛の色が変わる – 冬はより厚く濃い色の毛皮",
-      "ko": "계절 털: 계절에 따라 털 색이 바뀜 – 겨울에는 더 빽빽하고 짙은 털",
-      "pl": "Sezonowe futro: Kolor futra zmienia się wraz z porami roku – zimą gęstsze i ciemniejsze",
-      "pt-BR": "Pelagem sazonal: a cor da pelagem muda com as estações – no inverno, mais densa e escura",
-      "ru": "Сезонный мех: Цвет меха меняется в зависимости от времени года – зимой более густой и тёмный",
-      "zh-CN": "季节性毛皮：毛色随季节变化——冬季毛皮更厚、颜色更深",
-      "th": "ขนตามฤดูกาล: สีขนเปลี่ยนไปตามฤดูกาล – ฤดูหนาวขนหนาและเข้มขึ้น",
-      "zh-TW": "季節性毛皮：毛色隨季節變化——冬季毛皮更厚、顏色更深"
-     }
-    }
-   ],
    "names": {
     "en": "Przewalski's Horse",
     "fr": "Cheval de Przewalski",
@@ -10723,29 +10549,6 @@
      "months"
     ]
    },
-   "morphs": [
-    {
-     "text": "Saisonales Fell: Die Fellfarbe wechselt mit den Jahreszeiten – im Winter helles, graues Fell",
-     "img": "assets/farbmorphen/Hare_Mountain_saisonal_Winter.webp",
-     "texts": {
-      "en": "Seasonal coat: The coat colour changes with the seasons – light grey coat in winter",
-      "fr": "Pelage saisonnier : la couleur du pelage change au fil des saisons – pelage gris clair en hiver",
-      "it": "Manto stagionale: il colore del manto cambia con le stagioni – in inverno grigio chiaro",
-      "es": "Pelaje estacional: el color del pelaje cambia con las estaciones; en invierno, gris claro",
-      "cs": "Sezónní srst: Barva srsti se mění s ročními obdobími – v zimě světle šedá srst",
-      "da": "Sæsonpels: Pelsfarven skifter med årstiderne – lysegrå pels om vinteren",
-      "nl": "Seizoensvacht: De vachtkleur verandert met de seizoenen – in de winter een lichtgrijze vacht",
-      "ja": "季節の毛皮: 季節によって毛の色が変わる – 冬は明るい灰色の毛皮",
-      "ko": "계절 털: 계절에 따라 털 색이 바뀜 – 겨울에는 밝은 회색 털",
-      "pl": "Sezonowe futro: Kolor futra zmienia się wraz z porami roku – zimą jasnoszare",
-      "pt-BR": "Pelagem sazonal: a cor da pelagem muda com as estações – no inverno, cinza-clara",
-      "ru": "Сезонный мех: Цвет меха меняется в зависимости от времени года – зимой светло-серый",
-      "zh-CN": "季节性毛皮：毛色随季节变化——冬季为浅灰色毛皮",
-      "th": "ขนตามฤดูกาล: สีขนเปลี่ยนไปตามฤดูกาล – ฤดูหนาวขนสีเทาอ่อน",
-      "zh-TW": "季節性毛皮：毛色隨季節變化——冬季為淺灰色毛皮"
-     }
-    }
-   ],
    "names": {
     "en": "Mountain Hare",
     "fr": "Lièvre variable",
