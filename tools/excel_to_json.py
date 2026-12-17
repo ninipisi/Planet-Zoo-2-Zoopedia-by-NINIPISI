@@ -394,6 +394,11 @@ def read_animals(wb, dlc_by_name, image_dir):
             a["gift"] = True
             if m.group(1):
                 a["giftYear"] = int(m.group(1))
+        elif re.match(r"^\s*(?:kostenloses\s+)?update\s*v?\s*([\d.]+)\s*$", str(pack), re.I):
+            # Tiere aus einem kostenlosen Spiel-Update (z. B. „Kostenloses Update 1.013“) – Geschenk-Symbol, gehören zum Basisspiel
+            a["dlc"] = "base"
+            a["gift"] = True
+            a["giftUpdate"] = re.match(r"^\s*(?:kostenloses\s+)?update\s*v?\s*([\d.]+)\s*$", str(pack), re.I).group(1)
         else:
             did = dlc_by_name.get(str(pack).lower())
             if not did:

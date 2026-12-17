@@ -84,6 +84,16 @@ Veröffentlichen: GitHub-Repo, Settings → Pages → Deploy from branch (main, 
 Lebenszyklus als Text („3 Jahre“, „20 Monate“, „4 Wochen“, „10 Tage“) → `[Zahl, Einheit]`, auf der Seite übersetzt. Wurfgröße/Nur ♂/Nur ♀ als „1-6“.
 Zusammenleben: „Erfolgreiche Beziehungen“ = diese Art profitiert von den genannten; „Neutrale Beziehungen“ = verträglich ohne Bonus; Namen mit Komma getrennt, „keine“ = leer.
 
+## Stand (17.12.2026, 16. Runde) – Kostenloses Update 1.0.13 (Gepard, saisonales Fell), Version 1.0.15.1072384
+- Neues Tier **Gepard** (Cheetah, InternalName `Cheetah`) aus der offiziellen Zoopedia übernommen (Zeile am Ende von „Alle Tiere“, gelb markiert), Bild `assets/tiere/gepard.webp` (+ Original `daten/tierbilder/Gepard.jpg`), Namen in „Tiernamen“, Farbmorphen in „Farbmorphen (Sprachen)“.
+- Inhaltspaket „Kostenloses Update 1.0.13“ → Konverter setzt `gift: true`, `giftUpdate: "1.0.13"`, `dlc: "base"`. App: `giftText(a)` / `giftImg(a)`; neue i18n-Schlüssel `gift.update` ({v}) und `gift.any`; `filter.gift` heißt jetzt „Nur Geschenk-Tiere“.
+- Saisonales Fell (Update-Hinweise 1.0.13: Przewalski-Pferd, Schneehase) steht NICHT in der offiziellen Zoopedia → als eigener Farbmorph-Eintrag „Saisonales Fell: …“ ergänzt, Bild = Ausschnitt aus den offiziellen Update-Screenshots (`assets/farbmorphen/*_saisonal_Winter.webp`, lokal, gelb markiert).
+- Offizielle Änderungen übernommen: Beziehungen (Binturong, Erdferkel, Erdmännchen, Malaysischer Tapir, Sekretär, Sonnenbär, Spitzmaulnashorn, Warzenschwein, Wildschwein), Nyala-Morph 1 = „Leuzistisch“ (Bild Leucistic), Erdmännchen-Morph 2 Bild = Erythristic, Texte jetzt offiziell in allen Zoopedia-Sprachen.
+  Hinweis: Die offizielle Zoopedia führt Neutral-Beziehungen inzwischen inkl. der „erfolgreichen“ – in der Excel bleiben Neutral-Listen OHNE die Arten aus „Erfolgreiche Beziehungen“ (wie bisher).
+- Offen: Trampeltier – offizielle Zoopedia zeigt nur noch 2 Farbmorphen (Leuzistisch, Gescheckt); laut Update-Hinweisen gibt es die dunkle Variante im Spiel aber weiterhin → „Schokoladenbraunes Fell“ bleibt vorerst drin (Nutzerin fragen).
+- Datenabruf: Seite `/de-DE/2/zoopedia/<slug>`, `__NUXT_DATA__` (devalue-Format) → `data["zoopedia-species-<InternalName>"].zoopedia` (Gehegewerte, Beziehungen, Lebenszyklus in Jahren: ≥ 2 → ganze Jahre abgerundet, sonst Monate gerundet); Liste aller Tiere inkl. `Barrier.ClimbProof` unter `data[…].animals`.
+- Neues Werkzeug `tools/vorschau_bauen.py` (Einzeldatei-Vorschau).
+
 ## Stand (20.10.2026, 15. Runde) – Farbmorphen in allen Sprachen, Version 1.0.5.1023906
 - Neues Excel-Blatt **„Farbmorphen (Sprachen)“** (`Z.MORPHS_SHEET`): je Farbmorph eine Zeile (Tierart, Nr = Reihenfolge in „Alle Tiere“, 17 Sprachspalten wie „Tiernamen“, Quelle).
   en/fr/it/es/pt-BR/ja/zh-CN = offizielle Zoopedia-Texte (Abruf 20.10.2026 über den Browser, Zuordnung über den Bildtyp `_headshot_<Typ>`);

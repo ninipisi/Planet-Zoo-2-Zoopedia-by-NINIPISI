@@ -218,8 +218,15 @@
     if (v == null) return null;
     return h("img", { class: "walk-ic", src: asset(v ? "assets/icons/haken.svg" : "assets/icons/kreuz.svg"), alt: t(v ? "walk.yes" : "walk.no"), title: t(v ? "walk.yes" : "walk.no") });
   }
-  function giftImg(extraTitle) {
-    return h("img", { class: "gift", src: asset("assets/geschenk.png"), alt: t("gift.hint"), title: t("gift.hint") + (extraTitle || "") });
+  /* Geschenk-Tiere: Jubiläumstiere (giftYear) oder Tiere aus einem kostenlosen Update (giftUpdate) */
+  function giftText(a) {
+    if (!a) return t("gift.any");
+    if (a.giftUpdate) return t("gift.update", { v: a.giftUpdate });
+    return t("gift.hint") + (a.giftYear ? " (" + a.giftYear + ")" : "");
+  }
+  function giftImg(a) {
+    const txt = giftText(a);
+    return h("img", { class: "gift", src: asset("assets/geschenk.png"), alt: txt, title: txt });
   }
   /* Zooplaner: aktueller Zoo und seine Tiere */
   function curZoo() { return S.state.zoos.find(z => z.id === S.state.zoo) || S.state.zoos[0]; }
@@ -600,9 +607,9 @@
       select("climbProof", [["any", t("filter.any")], ["yes", t("val.yes")], ["no", t("val.no")]], t("col.climbProof"))));
     if (has("walk")) panel.appendChild(block(t("filter.walk"),
       select("walk", [["any", t("filter.any")], ["yes", t("val.yes")], ["no", t("val.no")]], t("filter.walk"))));
-    if (has("gift") && animalsOf(cat.id).some(a => a.gift)) panel.appendChild(block("", h("label", { class: "check", title: t("gift.hint") }, [
+    if (has("gift") && animalsOf(cat.id).some(a => a.gift)) panel.appendChild(block("", h("label", { class: "check", title: t("gift.any") }, [
       h("input", { type: "checkbox", checked: !!f.gift, onchange: e => { f.gift = e.target.checked; onFilterChange(cat); } }),
-      giftImg(), t("filter.gift")])));
+      giftImg(null), t("filter.gift")])));
     card.appendChild(panel);
     setTimeout(() => updateFilterBadge(cat));
     return card;
@@ -787,7 +794,7 @@
         }
         const box = h("span", { class: "nm-box" }, [h("span", { class: "nm", text: nameOf(a) })]);
         if (nameOf(a) !== a.name) td.title = t("detail.germanName") + ": " + a.name;
-        if (a.gift) box.firstChild.appendChild(giftImg(a.giftYear ? " (" + a.giftYear + ")" : ""));
+        if (a.gift) box.firstChild.appendChild(giftImg(a));
         if (a.sci) box.appendChild(h("span", { class: "sci", text: a.sci }));
         td.appendChild(box);
         return td;
@@ -970,7 +977,7 @@
     const badges = h("div", { class: "badges" }, [
       a.status ? statusBadge(a.status, true) : null,
       h("span", { class: "dlc-tag " + a.dlc, text: dlcName(a.dlc) }),
-      a.gift ? h("span", { class: "tag gift-tag" }, [giftImg(), t("gift.hint") + (a.giftYear ? " (" + a.giftYear + ")" : "")]) : null
+      a.gift ? h("span", { class: "tag gift-tag" }, [giftImg(a), giftText(a)]) : null
     ]);
     const types = h("div", { class: "badges" }, (a.types || []).map(ty => {
       const c = S.meta.categories.find(x => x.type === ty);
@@ -1090,7 +1097,7 @@
     }
     foot.push(closeBtn());
     const title = [nameOf(a)];
-    if (a.gift) title.push(giftImg(a.giftYear ? " (" + a.giftYear + ")" : ""));
+    if (a.gift) title.push(giftImg(a));
     /* Systematik: Klasse, Ordnung, Familie, Gattung (Kategorie fett+kursiv, Wert kursiv) */
     const tx = a.taxonomy || {};
     const taxItems = ["class", "order", "family", "genus"].filter(k => tx[k]).map(k =>
