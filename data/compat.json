@@ -82,6 +82,16 @@
    "type": "neutral"
   },
   {
+   "a": "binturong",
+   "b": "malaysischer-tapir",
+   "type": "neutral"
+  },
+  {
+   "a": "binturong",
+   "b": "sonnenbaer",
+   "type": "neutral"
+  },
+  {
    "a": "brabantbuntbarsch",
    "b": "harlekin-regenbogenfisch",
    "type": "neutral"
@@ -378,22 +388,12 @@
   },
   {
    "a": "erdferkel",
-   "b": "sekretaer",
-   "type": "neutral"
-  },
-  {
-   "a": "erdferkel",
-   "b": "wildschwein",
+   "b": "warzenschwein",
    "type": "neutral"
   },
   {
    "a": "erdmaennchen",
-   "b": "sekretaer",
-   "type": "neutral"
-  },
-  {
-   "a": "erdmaennchen",
-   "b": "wildschwein",
+   "b": "warzenschwein",
    "type": "neutral"
   },
   {
@@ -1707,11 +1707,6 @@
    "type": "neutral"
   },
   {
-   "a": "sekretaer",
-   "b": "wildschwein",
-   "type": "neutral"
-  },
-  {
    "a": "siamang",
    "b": "sumatra-orang-utan",
    "type": "neutral"
@@ -1790,6 +1785,11 @@
    "a": "spiessbock",
    "b": "weissschwanzgnu",
    "type": "benefit"
+  },
+  {
+   "a": "gepard",
+   "b": "spitzmaulnashorn",
+   "type": "neutral"
   },
   {
    "a": "springbock",

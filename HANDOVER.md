@@ -84,6 +84,57 @@ Veröffentlichen: GitHub-Repo, Settings → Pages → Deploy from branch (main, 
 Lebenszyklus als Text („3 Jahre“, „20 Monate“, „4 Wochen“, „10 Tage“) → `[Zahl, Einheit]`, auf der Seite übersetzt. Wurfgröße/Nur ♂/Nur ♀ als „1-6“.
 Zusammenleben: „Erfolgreiche Beziehungen“ = diese Art profitiert von den genannten; „Neutrale Beziehungen“ = verträglich ohne Bonus; Namen mit Komma getrennt, „keine“ = leer.
 
+## Ablauf „Wir prüfen heute nach Updates“ (festgelegt am 17.12.2026)
+Ziel: alles nachziehen, was seit dem letzten gemeinsamen Seiten-Update offiziell passiert ist – auch wenn dazwischen mehrere Spiel-Updates/DLCs liegen – und es in EINEM Seiten-Update mit Patchnotes je Spiel-Update veröffentlichen.
+1. **Ausgangsstand lesen:** Excel-Blatt „Info“ → „Zuletzt geprüftes Spiel-Update“ (zuletzt **1.0.15**) und „Zuletzt geprüft am“; letzter Schnappschuss `daten/abgleich/offiziell_<Datum>.json`.
+   Projektdateien vom Gerät holen (Ordner `…\zoopedia-pz2-projekt\pz2`), nicht aus alten Kopien.
+2. **Offizielle Daten holen:** Im eingebauten Browser eine Seite auf planetzoogame.com öffnen (Zugriff immer nur „once“ anfragen – Wunsch der Nutzerin),
+   Inhalt von `tools/offiziell_abholen.js` ausführen, mit `window.__zpInfo()` warten bis `fertig`, dann `window.__zpChunk(0..n)` abrufen
+   (große Antworten landen als Datei in den tool-results) → `python tools/offiziell_zusammensetzen.py offiziell.json <dateien…>`.
+3. **Vergleichen:** `python tools/offiziell_vergleich.py offiziell.json bericht.md` → neue Tierarten (komplette Werte), geänderte Werte (vorher → offiziell),
+   Farbmorphen, Zusammenleben, entfernte Tierarten. Bewusste Abweichungen stehen im Blatt „Abweichungen“ (Spalte „Schlüssel (Abgleich)“) und werden übersprungen.
+   Zusätzlich alten Schnappschuss mit neuem vergleichen (gleiches Skript-Prinzip), um zu sehen, was sich offiziell seit dem letzten Abgleich geändert hat.
+   Umrechnung Lebenszyklus: ≥ 2 Jahre → ganze Jahre; sonst Monate (abgerundet); < 1 Monat → Wochen (abgerundet); < 1 Woche → Tage (gerundet, min. 1).
+4. **Zuordnung zu Spiel-Updates/DLCs:** Update-Hinweise `/2/updates/1-0-X` (Liste in offiziell.json → `updates`), alle neueren als „Zuletzt geprüftes Spiel-Update“ lesen.
+   Neue Tiere: `list.RevealDate` + `list.ContentPack` (BaseGame = kostenlos → „Kostenloses Update 1.0.X“ als Inhaltspaket, Geschenk-Symbol; DLC → Blatt „Inhalte“ mit Steam-Link ergänzen).
+   Jede Änderung bekommt in „Patchnotes“ die Spalte „Spiel-Update (offiziell)“ (z. B. „Update 1.0.14“, „DLC: Name“); nicht zuordenbare Zoopedia-Korrekturen bleiben leer → „Weitere Änderungen“.
+5. **Excel pflegen:** neue Tiere am Ende von „Alle Tiere“ (gelb), Tiernamen, Farbmorphen (Sprachen; offizielle Texte en/fr/it/es/pt-BR/ja/zh-Hans aus den Sprachseiten, Rest übersetzen, zh-TW per OpenCC),
+   Bilder (offizielles `og:image` → `assets/tiere/<id>.webp` + `daten/tierbilder/<Name>.jpg`), geänderte Werte. Patchnotes: EIN Seiten-Update (Datum + neue Version) mit Punkten je Spiel-Update
+   und Detail-Zeilen vorher → jetzt (Zusammenleben, Farbmorph oder beliebige Spaltenüberschrift wie Wurfgröße/Kletterschutz/Temperatur). Texte in allen 17 Sprachen.
+6. **Abschließen:** Info → Version (Spielversion von Nina), Letztes Update, „Zuletzt geprüftes Spiel-Update“, „Zuletzt geprüft am“; neuen Schnappschuss nach `daten/abgleich/` legen;
+   Konverter + Tests, Vergleich erneut laufen lassen (muss 0 neu / 0 geändert ergeben), Vorschau (`tools/vorschau_bauen.py`), Dateien ins Gerät schreiben, Dateiliste für GitHub nennen.
+   Besucher, die die Seite schon kannten, sehen danach einmalig das Update-Fenster mit ALLEN noch nicht gesehenen Seiten-Updates.
+
+## Stand (17.12.2026, 18. Runde) – Abgleich-Werkzeuge, Patchnotes je Spiel-Update, weitere offizielle Korrekturen
+- `tools/offiziell_abholen.js`, `tools/offiziell_zusammensetzen.py`, `tools/offiziell_vergleich.py`, Schnappschuss `daten/abgleich/offiziell_2026-12-17.json` (Vergleich danach: 0 neu / 0 geändert, 6 bekannte Abweichungen).
+- Patchnotes: Spalte „Spiel-Update (offiziell)“ → Abschnitte „🎮 Update 1.0.13“ / „Weitere Änderungen“; Detail-Zeilen für beliebige Werte (Feld = Spaltenüberschrift), Werte werden übersetzt (`localizeValue`).
+- Beim Abgleich gefunden und übernommen: Gepard Geburtenabstand 17 Monate; Indischer Riesenskorpion + Leopardenhai Wurfgröße 1–4; Leopardenhai Tiefwasser 72/108; Kleiner Panda Kletterschutz Nein; Strauß ohne „Mittelgroße Beute (Unterwasser)“; Wolf bis 41 °C; Farbmorphen umbenannt (Wildhund, Riesengurami, Sumatra-Tiger).
+- Info: „Zuletzt geprüftes Spiel-Update“ = 1.0.15, „Zuletzt geprüft am“ = 17.12.2026. Abweichungen: Spalte „Schlüssel (Abgleich)“ + Weißrückengeier, Erdmännchen-Bild, Trampeltier.
+
+## Stand (17.12.2026, 17. Runde) – Update-Fenster, NEU/GEÄNDERT-Bänder, Filter „Letztes Update“, Patchnotes
+- Excel-Blatt **„Patchnotes“** (`Z.PATCH_SHEET`): Datum | Version | Art (Neu/Geändert/Behoben/Webseite, Dropdown) | Tierart(en) (Komma) | Bild (optional) | 17 Sprachspalten (de Pflicht).
+  Gleiches Datum + Version = ein Update. Konverter `read_patchnotes()` → `data/patchnotes.json` (`releases`, neuestes zuerst), `meta.patchFile`.
+- App (`preparePatch`, `ribbonsFor`, `openPatchNotes`, `renderRelease`):
+  - `S.state.seenPatch`: Update-Fenster (🎉 „Neu seit deinem letzten Besuch“) einmalig für alle noch nicht gesehenen Updates; Erstbesucher sehen nichts (alles als gesehen markiert). Alte Speicherstände ohne seenPatch: nur das neueste Update.
+  - `S.state.seenTabs[cat]`: Bänder NEU (rot) / GEÄNDERT (blau) neben dem Tiernamen nur beim ersten Besuch des Reiters nach einem Update (bleiben bis zum nächsten Seitenaufruf).
+  - `a._upd` (zur Laufzeit aus dem neuesten Update mit Tierarten) → Filter „Letztes Update (Version)“: alle / nur neu / nur geändert / neu oder geändert (`f.upd` in logic.js).
+  - Fußzeile: Link „📜 Patchnotes“ unter „Planet Zoo ist eine Marke …“ → Historie als Pop-up (Zeitleiste, neuestes oben, Hintergrund verschwommen: `dialog.patch::backdrop`). Neue Tiere mit großem Bild, Punkte mit „Bild“ rund, Tierarten als anklickbare Chips (öffnen das Tierprofil).
+- i18n: `patch.*`, `ribbon.*`, `filter.upd*` (alle 17 Sprachen). Patchnote-Texte stehen übersetzt im Excel-Blatt.
+- Detail-Zeilen (Art „Detail“, grau, gehören zum Punkt darüber): Spalten „Feld (nur bei Detail)“ (Zusammenleben / Zusammenleben (Bonus) / Farbmorph), „Vorher“, „Nachher“, „Bild vorher“ (+ „Bild“ = nachher).
+  Zusammenleben: Tierlisten → App zeigt Vorher/Jetzt mit rot durchgestrichen (entfallen) und grün „+“ (neu), Namen übersetzt. Farbmorph: Karten vorher → jetzt; Übersetzungen in den Sprachspalten als „vorher → nachher“.
+  JSON: `items[].details = [{animal, field, before, after, beforeImg?, afterImg?}]`. Konverter liest die Spalten jetzt an der Überschrift.
+- Erdmännchen-Farbmorph 2: offizielles Bild `Meerkat_headshot_Erythristic.png` existiert (noch) nicht → altes Bild `…_Leucistic.png` beibehalten.
+
+## Stand (17.12.2026, 16. Runde) – Kostenloses Update 1.0.13 (Gepard, saisonales Fell), Version 1.0.15.1072384
+- Neues Tier **Gepard** (Cheetah, InternalName `Cheetah`) aus der offiziellen Zoopedia übernommen (Zeile am Ende von „Alle Tiere“, gelb markiert), Bild `assets/tiere/gepard.webp` (+ Original `daten/tierbilder/Gepard.jpg`), Namen in „Tiernamen“, Farbmorphen in „Farbmorphen (Sprachen)“.
+- Inhaltspaket „Kostenloses Update 1.0.13“ → Konverter setzt `gift: true`, `giftUpdate: "1.0.13"`, `dlc: "base"`. App: `giftText(a)` / `giftImg(a)`; neue i18n-Schlüssel `gift.update` ({v}) und `gift.any`; `filter.gift` heißt jetzt „Nur Geschenk-Tiere“.
+- Saisonales Fell (Update-Hinweise 1.0.13: Przewalski-Pferd, Schneehase) steht NICHT in der offiziellen Zoopedia → als eigener Farbmorph-Eintrag „Saisonales Fell: …“ ergänzt, Bild = Ausschnitt aus den offiziellen Update-Screenshots (`assets/farbmorphen/*_saisonal_Winter.webp`, lokal, gelb markiert).
+- Offizielle Änderungen übernommen: Beziehungen (Binturong, Erdferkel, Erdmännchen, Malaysischer Tapir, Sekretär, Sonnenbär, Spitzmaulnashorn, Warzenschwein, Wildschwein), Nyala-Morph 1 = „Leuzistisch“ (Bild Leucistic), Erdmännchen-Morph 2 Bild = Erythristic, Texte jetzt offiziell in allen Zoopedia-Sprachen.
+  Hinweis: Die offizielle Zoopedia führt Neutral-Beziehungen inzwischen inkl. der „erfolgreichen“ – in der Excel bleiben Neutral-Listen OHNE die Arten aus „Erfolgreiche Beziehungen“ (wie bisher).
+- Offen: Trampeltier – offizielle Zoopedia zeigt nur noch 2 Farbmorphen (Leuzistisch, Gescheckt); laut Update-Hinweisen gibt es die dunkle Variante im Spiel aber weiterhin → „Schokoladenbraunes Fell“ bleibt vorerst drin (Nutzerin fragen).
+- Datenabruf: Seite `/de-DE/2/zoopedia/<slug>`, `__NUXT_DATA__` (devalue-Format) → `data["zoopedia-species-<InternalName>"].zoopedia` (Gehegewerte, Beziehungen, Lebenszyklus in Jahren: ≥ 2 → ganze Jahre abgerundet, sonst Monate gerundet); Liste aller Tiere inkl. `Barrier.ClimbProof` unter `data[…].animals`.
+- Neues Werkzeug `tools/vorschau_bauen.py` (Einzeldatei-Vorschau).
+
 ## Stand (20.10.2026, 15. Runde) – Farbmorphen in allen Sprachen, Version 1.0.5.1023906
 - Neues Excel-Blatt **„Farbmorphen (Sprachen)“** (`Z.MORPHS_SHEET`): je Farbmorph eine Zeile (Tierart, Nr = Reihenfolge in „Alle Tiere“, 17 Sprachspalten wie „Tiernamen“, Quelle).
   en/fr/it/es/pt-BR/ja/zh-CN = offizielle Zoopedia-Texte (Abruf 20.10.2026 über den Browser, Zuordnung über den Bildtyp `_headshot_<Typ>`);

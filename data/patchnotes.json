@@ -1,0 +1,669 @@
+{
+ "_comment": "Wird aus dem Excel-Blatt „Patchnotes“ erzeugt – neuestes Update zuerst.",
+ "releases": [
+  {
+   "id": "2026-12-17_1.0.15.1072384",
+   "date": "2026-12-17",
+   "version": "1.0.15.1072384",
+   "items": [
+    {
+     "kind": "new",
+     "texts": {
+      "de": "Der Gepard ist da – als Geschenk mit dem kostenlosen Update 1.0.13! Alle Gehegewerte, beide Farbmorphen (ohne Zeichnung und Königsgepard) und Übersetzungen sind schon drin.",
+      "en": "The cheetah is here – as a gift with free update 1.0.13! All habitat values, both colour morphs (spotless and king cheetah) and translations are already included.",
+      "fr": "Le guépard est arrivé – offert avec la mise à jour gratuite 1.0.13 ! Toutes les valeurs d'habitat, les deux morphes de couleur (sans taches et guépard royal) et les traductions sont déjà intégrées.",
+      "it": "Il ghepardo è arrivato – in regalo con l'aggiornamento gratuito 1.0.13! Tutti i valori dell'habitat, entrambe le varianti di colore (senza macchie e ghepardo reale) e le traduzioni sono già inclusi.",
+      "es": "¡Llegó el guepardo, como regalo con la actualización gratuita 1.0.13! Todos los valores del hábitat, ambos morfos de color (sin manchas y guepardo real) y las traducciones ya están incluidos.",
+      "cs": "Gepard je tu – jako dárek s bezplatnou aktualizací 1.0.13! Všechny hodnoty výběhu, obě barevné variace (bez skvrn a královský gepard) i překlady už jsou hotové.",
+      "da": "Geparden er her – som gave med den gratis opdatering 1.0.13! Alle habitatværdier, begge farvevarianter (uden pletter og kongegepard) og oversættelser er allerede med.",
+      "nl": "Het jachtluipaard is er – als cadeau bij de gratis update 1.0.13! Alle verblijfswaarden, beide kleurvarianten (zonder vlekken en koningsjachtluipaard) en vertalingen zijn al toegevoegd.",
+      "ja": "チーターが登場！無料アップデート1.0.13のプレゼントです。すべての生息地の数値、2種類のカラーモーフ（斑点なし・キングチーター）、翻訳も反映済みです。",
+      "ko": "치타가 왔어요 – 무료 업데이트 1.0.13의 선물로! 모든 서식지 수치, 두 가지 색상 변이(무늬 없음, 킹 치타)와 번역이 이미 포함되어 있어요.",
+      "pl": "Gepard już jest – w prezencie z darmową aktualizacją 1.0.13! Wszystkie wartości wybiegu, oba warianty kolorystyczne (bez cętek i gepard królewski) oraz tłumaczenia są już dostępne.",
+      "pt-BR": "O guepardo chegou – de presente com a atualização gratuita 1.0.13! Todos os valores de habitat, os dois morfos de cor (sem manchas e guepardo-rei) e as traduções já estão incluídos.",
+      "ru": "Гепард уже здесь – в подарок с бесплатным обновлением 1.0.13! Все параметры вольера, обе цветовые морфы (без пятен и королевский гепард) и переводы уже добавлены.",
+      "zh-CN": "猎豹来了——作为免费更新 1.0.13 的礼物！所有栖息地数值、两种颜色变异（无斑点和帝王猎豹）以及翻译均已收录。",
+      "th": "เสือชีตาห์มาแล้ว – เป็นของขวัญในอัปเดตฟรี 1.0.13! ค่าที่อยู่อาศัยทั้งหมด มอร์ฟสีทั้งสองแบบ (ไม่มีจุดและคิงชีตาห์) และคำแปลรวมไว้แล้ว",
+      "zh-TW": "獵豹來了——隨免費更新 1.0.13 一起送上！所有棲地數值、兩種顏色變異（無斑點與帝王獵豹）以及翻譯都已收錄。"
+     },
+     "game": "Update 1.0.13",
+     "animals": [
+      "gepard"
+     ]
+    },
+    {
+     "kind": "changed",
+     "texts": {
+      "de": "Saisonales Fell: Das Fell wechselt jetzt mit den Jahreszeiten die Farbe – im Winter dichter und dunkler.",
+      "en": "Seasonal coat: the coat now changes colour with the seasons – thicker and darker in winter.",
+      "fr": "Pelage saisonnier : le pelage change désormais de couleur selon les saisons – plus épais et plus foncé en hiver.",
+      "it": "Manto stagionale: il manto ora cambia colore con le stagioni – più folto e più scuro in inverno.",
+      "es": "Pelaje estacional: el pelaje ahora cambia de color con las estaciones; en invierno es más denso y oscuro.",
+      "cs": "Sezónní srst: srst nyní mění barvu podle ročních období – v zimě je hustší a tmavší.",
+      "da": "Sæsonpels: Pelsen skifter nu farve med årstiderne – tættere og mørkere om vinteren.",
+      "nl": "Seizoensvacht: de vacht verandert nu van kleur met de seizoenen – dikker en donkerder in de winter.",
+      "ja": "季節の毛皮：毛皮の色が季節に合わせて変わるようになりました。冬はより厚く、濃い色になります。",
+      "ko": "계절별 털: 이제 계절에 따라 털 색이 바뀌어요. 겨울에는 더 빽빽하고 어두워져요.",
+      "pl": "Sezonowe futro: futro zmienia teraz kolor wraz z porami roku – zimą jest gęstsze i ciemniejsze.",
+      "pt-BR": "Pelagem sazonal: a pelagem agora muda de cor conforme as estações – mais densa e escura no inverno.",
+      "ru": "Сезонный мех: теперь мех меняет цвет в зависимости от сезона – зимой он гуще и темнее.",
+      "zh-CN": "季节性毛色：毛皮现在会随季节变换颜色——冬季更厚、更深。",
+      "th": "ขนตามฤดูกาล: ตอนนี้ขนจะเปลี่ยนสีตามฤดูกาล – หนาและเข้มขึ้นในฤดูหนาว",
+      "zh-TW": "季節性毛色：毛皮現在會隨季節變換顏色——冬季更厚、更深。"
+     },
+     "game": "Update 1.0.13",
+     "animals": [
+      "przewalski-pferd"
+     ],
+     "img": "assets/farbmorphen/Horse_Przewalski_saisonal_Winter.webp"
+    },
+    {
+     "kind": "changed",
+     "texts": {
+      "de": "Saisonales Fell: Das Fell wechselt jetzt mit den Jahreszeiten die Farbe – im Winter hell und grau.",
+      "en": "Seasonal coat: the coat now changes colour with the seasons – light and grey in winter.",
+      "fr": "Pelage saisonnier : le pelage change désormais de couleur selon les saisons – clair et gris en hiver.",
+      "it": "Manto stagionale: il manto ora cambia colore con le stagioni – chiaro e grigio in inverno.",
+      "es": "Pelaje estacional: el pelaje ahora cambia de color con las estaciones; en invierno es claro y gris.",
+      "cs": "Sezónní srst: srst nyní mění barvu podle ročních období – v zimě je světlá a šedá.",
+      "da": "Sæsonpels: Pelsen skifter nu farve med årstiderne – lys og grå om vinteren.",
+      "nl": "Seizoensvacht: de vacht verandert nu van kleur met de seizoenen – licht en grijs in de winter.",
+      "ja": "季節の毛皮：毛皮の色が季節に合わせて変わるようになりました。冬は明るいグレーになります。",
+      "ko": "계절별 털: 이제 계절에 따라 털 색이 바뀌어요. 겨울에는 밝은 회색이 돼요.",
+      "pl": "Sezonowe futro: futro zmienia teraz kolor wraz z porami roku – zimą jest jasne i szare.",
+      "pt-BR": "Pelagem sazonal: a pelagem agora muda de cor conforme as estações – clara e cinza no inverno.",
+      "ru": "Сезонный мех: теперь мех меняет цвет в зависимости от сезона – зимой он светлый и серый.",
+      "zh-CN": "季节性毛色：毛皮现在会随季节变换颜色——冬季呈浅灰色。",
+      "th": "ขนตามฤดูกาล: ตอนนี้ขนจะเปลี่ยนสีตามฤดูกาล – สีอ่อนและเป็นสีเทาในฤดูหนาว",
+      "zh-TW": "季節性毛色：毛皮現在會隨季節變換顏色——冬季呈淺灰色。"
+     },
+     "game": "Update 1.0.13",
+     "animals": [
+      "schneehase"
+     ],
+     "img": "assets/farbmorphen/Hare_Mountain_saisonal_Winter.webp"
+    },
+    {
+     "kind": "changed",
+     "texts": {
+      "de": "Zusammenleben an die offizielle Zoopedia angepasst.",
+      "en": "Cohabitation updated to match the official Zoopedia.",
+      "fr": "Cohabitation mise à jour selon la Zoopedia officielle.",
+      "it": "Convivenza aggiornata in base alla Zoopedia ufficiale.",
+      "es": "Convivencia actualizada según la Zoopedia oficial.",
+      "cs": "Soužití upraveno podle oficiální encyklopedie Zoopedia.",
+      "da": "Samliv tilpasset den officielle Zoopedia.",
+      "nl": "Samenleven aangepast aan de officiële Zoopedia.",
+      "ja": "共存情報を公式Zoopediaに合わせて更新しました。",
+      "ko": "공존 정보를 공식 Zoopedia에 맞게 수정했어요.",
+      "pl": "Współżycie zaktualizowano zgodnie z oficjalną encyklopedią Zoopedia.",
+      "pt-BR": "Convivência atualizada de acordo com a Zoopedia oficial.",
+      "ru": "Совместное содержание приведено в соответствие с официальной Zoopedia.",
+      "zh-CN": "共处信息已根据官方 Zoopedia 更新。",
+      "th": "ปรับข้อมูลการอยู่ร่วมกันให้ตรงกับ Zoopedia ทางการ",
+      "zh-TW": "共處資訊已依官方 Zoopedia 更新。"
+     },
+     "animals": [
+      "binturong",
+      "erdferkel",
+      "erdmaennchen",
+      "malaysischer-tapir",
+      "sekretaer",
+      "sonnenbaer",
+      "spitzmaulnashorn",
+      "warzenschwein",
+      "wildschwein"
+     ],
+     "details": [
+      {
+       "animal": "binturong",
+       "field": "neutral",
+       "before": [],
+       "after": [
+        "malaysischer-tapir",
+        "sonnenbaer"
+       ]
+      },
+      {
+       "animal": "erdferkel",
+       "field": "neutral",
+       "before": [
+        "erdmaennchen",
+        "sekretaer",
+        "wildschwein"
+       ],
+       "after": [
+        "erdmaennchen",
+        "warzenschwein"
+       ]
+      },
+      {
+       "animal": "erdmaennchen",
+       "field": "neutral",
+       "before": [
+        "erdferkel",
+        "sekretaer",
+        "wildschwein"
+       ],
+       "after": [
+        "erdferkel",
+        "warzenschwein"
+       ]
+      },
+      {
+       "animal": "malaysischer-tapir",
+       "field": "neutral",
+       "before": [
+        "doppelhornvogel",
+        "javanische-buschelster",
+        "langschwanzedelsittich",
+        "nordsulawesisches-babirusa",
+        "siamang",
+        "sumatra-orang-utan",
+        "wildschwein",
+        "zwergotter"
+       ],
+       "after": [
+        "binturong",
+        "doppelhornvogel",
+        "javanische-buschelster",
+        "langschwanzedelsittich",
+        "nordsulawesisches-babirusa",
+        "siamang",
+        "sumatra-orang-utan",
+        "wildschwein",
+        "zwergotter"
+       ]
+      },
+      {
+       "animal": "sekretaer",
+       "field": "neutral",
+       "before": [
+        "erdferkel",
+        "erdmaennchen",
+        "wildschwein"
+       ],
+       "after": []
+      },
+      {
+       "animal": "sonnenbaer",
+       "field": "neutral",
+       "before": [],
+       "after": [
+        "binturong"
+       ]
+      },
+      {
+       "animal": "spitzmaulnashorn",
+       "field": "neutral",
+       "before": [
+        "afrikanischer-steppenelefant",
+        "massai-giraffe",
+        "netzgiraffe"
+       ],
+       "after": [
+        "afrikanischer-steppenelefant",
+        "gepard",
+        "massai-giraffe",
+        "netzgiraffe"
+       ]
+      },
+      {
+       "animal": "warzenschwein",
+       "field": "neutral",
+       "before": [],
+       "after": [
+        "erdferkel",
+        "erdmaennchen"
+       ]
+      },
+      {
+       "animal": "wildschwein",
+       "field": "neutral",
+       "before": [
+        "doppelhornvogel",
+        "erdferkel",
+        "erdmaennchen",
+        "europaeischer-wisent",
+        "javanische-buschelster",
+        "langschwanzedelsittich",
+        "malaysischer-tapir",
+        "nordsulawesisches-babirusa",
+        "rosaflamingo",
+        "rothirsch",
+        "schwarzbueffel",
+        "sekretaer",
+        "siamang",
+        "sumatra-orang-utan",
+        "zwergotter"
+       ],
+       "after": [
+        "doppelhornvogel",
+        "europaeischer-wisent",
+        "javanische-buschelster",
+        "langschwanzedelsittich",
+        "malaysischer-tapir",
+        "nordsulawesisches-babirusa",
+        "rosaflamingo",
+        "rothirsch",
+        "schwarzbueffel",
+        "siamang",
+        "sumatra-orang-utan",
+        "zwergotter"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "changed",
+     "texts": {
+      "de": "Farbmorphen umbenannt laut offizieller Zoopedia.",
+      "en": "Colour morphs renamed according to the official Zoopedia.",
+      "fr": "Morphes de couleur renommés selon la Zoopedia officielle.",
+      "it": "Varianti di colore rinominate secondo la Zoopedia ufficiale.",
+      "es": "Morfos de color renombrados según la Zoopedia oficial.",
+      "cs": "Barevné morfy přejmenovány podle oficiální encyklopedie Zoopedia.",
+      "da": "Farvemorfer omdøbt i henhold til den officielle Zoopedia.",
+      "nl": "Kleurmorfen hernoemd volgens de officiële Zoopedia.",
+      "ja": "公式ズーペディアに合わせてカラーモーフの名称を変更しました。",
+      "ko": "공식 Zoopedia에 맞춰 색상 변이 이름을 변경했습니다.",
+      "pl": "Zmieniono nazwy odmian barwnych zgodnie z oficjalną encyklopedią Zoopedia.",
+      "pt-BR": "Morfos de cor renomeados de acordo com a Zoopedia oficial.",
+      "ru": "Цветовые морфы переименованы в соответствии с официальной Zoopedia.",
+      "zh-CN": "已根据官方动物园百科重命名颜色变异。",
+      "th": "เปลี่ยนชื่อมอร์ฟสีตามซูพีเดียอย่างเป็นทางการ",
+      "zh-TW": "已依據官方動物園百科重新命名顏色變異。"
+     },
+     "animals": [
+      "nyala",
+      "afrikanischer-wildhund",
+      "riesengurami",
+      "sumatra-tiger"
+     ],
+     "details": [
+      {
+       "animal": "nyala",
+       "field": "morph",
+       "before": {
+        "de": "Weißer Nyala: Blassgrau mit weißen Streifen",
+        "en": "White nyala: Pale grey with white stripes",
+        "fr": "Nyala blanc : gris pâle à rayures blanches",
+        "it": "Nyala bianco: grigio chiaro con strisce bianche",
+        "es": "Niala blanco: gris pálido con rayas blancas",
+        "cs": "Bílá nyala: Světle šedá s bílými pruhy",
+        "da": "Hvid nyala: Lysegrå med hvide striber",
+        "nl": "Witte nyala: Lichtgrijs met witte strepen",
+        "ja": "白いニアラ: 白い縞模様が入った淡いグレー",
+        "ko": "흰 니알라: 흰 줄무늬가 있는 옅은 회색",
+        "pl": "Biała nyala: Jasnoszara z białymi pręgami",
+        "pt-BR": "Inhala branco: cinza-claro com faixas brancas",
+        "ru": "Белая ньяла: Светло-серая с белыми полосами",
+        "zh-CN": "白色安氏林羚：带有白色条纹的浅灰色",
+        "th": "นิยาลาขาว: สีเทาอ่อนพร้อมลายทางสีขาว",
+        "zh-TW": "白色安氏林羚：帶有白色條紋的淺灰色"
+       },
+       "after": {
+        "de": "Leuzistisch: Blassgrau mit weißen Streifen",
+        "en": "Leucistic: Pale grey with white stripes",
+        "fr": "Leucique : gris pâle à rayures blanches",
+        "it": "Leucismo: manto grigio chiaro con strisce bianche",
+        "es": "Leucístico: gris pálido con rayas blancas",
+        "cs": "Leucistický: Světle šedá s bílými pruhy",
+        "da": "Leucistisk: Lysegrå med hvide striber",
+        "nl": "Leucistisch: Lichtgrijs met witte strepen",
+        "ja": "リューシスティック: 白い縞模様が入った薄い灰色",
+        "ko": "백변종: 흰 줄무늬가 있는 옅은 회색",
+        "pl": "Leucystyczny: Jasnoszary z białymi paskami",
+        "pt-BR": "Leucismo: cinza-claro com listras brancas",
+        "ru": "Лейкистический: Светло-серый с белыми полосами",
+        "zh-CN": "白变：带有白色条纹的浅灰色毛皮",
+        "th": "ลิวซิสติก: สีเทาอ่อนพร้อมลายทางสีขาว",
+        "zh-TW": "白變：帶有白色條紋的淺灰色毛皮"
+       },
+       "beforeImg": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/cfa1ec7a/Antelope_Nyala_headshot_Albino.png",
+       "afterImg": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/cfa1ec7a/Antelope_Nyala_headshot_Leucistic.png"
+      },
+      {
+       "animal": "afrikanischer-wildhund",
+       "field": "morph",
+       "before": {
+        "de": "Sandfarbenes Fell",
+        "en": "Sandy fur",
+        "fr": "Fourrure sable",
+        "it": "Pelliccia color sabbia",
+        "es": "Pelaje color arena",
+        "cs": "Písková srst",
+        "da": "Sandfarvet pels",
+        "nl": "Zandkleurige vacht",
+        "ja": "砂色の被毛",
+        "ko": "모래색 털",
+        "pl": "Piaskowe futro",
+        "pt-BR": "Pelo cor de areia",
+        "ru": "Песочный мех",
+        "zh-CN": "浅棕色毛皮",
+        "th": "ขนสีทราย",
+        "zh-TW": "淺棕色毛皮"
+       },
+       "after": {
+        "de": "Ohne Zeichnung: Sandfarbenes Fell",
+        "en": "Spotless: Sandy fur",
+        "fr": "Sans tache : fourrure sable",
+        "it": "Senza macchie: pelliccia color sabbia",
+        "es": "Sin manchas: pelaje de color arena",
+        "cs": "Bez skvrn: Písková srst",
+        "da": "Plettefri: Sandfarvet pels",
+        "nl": "Ongevlekt: Zandkleurige vacht",
+        "ja": "無斑点: 砂色の被毛",
+        "ko": "무늬 없음: 모래색 털",
+        "pl": "Bez plam: Piaskowe futro",
+        "pt-BR": "Sem manchas: pelo cor de areia",
+        "ru": "Без пятен: Песочный мех",
+        "zh-CN": "无斑点变种：浅棕色毛皮",
+        "th": "ไร้จุด: ขนสีทราย",
+        "zh-TW": "無斑點變種：淺棕色毛皮"
+       },
+       "beforeImg": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/44ba64a2/Dog_AfricanWild_headshot_Albino.png",
+       "afterImg": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/44ba64a2/Dog_AfricanWild_headshot_Albino.png"
+      },
+      {
+       "animal": "riesengurami",
+       "field": "morph",
+       "before": {
+        "de": "Goldfarben: Hellgelber Körper",
+        "en": "Golden: Pale yellow body",
+        "fr": "Doré : corps jaune pâle",
+        "it": "Variante dorata: corpo giallo chiaro",
+        "es": "Dorado: cuerpo amarillo pálido",
+        "cs": "Zlatá: Světle žluté tělo",
+        "da": "Gylden: Lysegul krop",
+        "nl": "Goudkleurig: Lichtgeel lichaam",
+        "ja": "ゴールデン: 薄黄色の体",
+        "ko": "황금색: 옅은 노란색 몸",
+        "pl": "Złoty: Jasnożółte ciało",
+        "pt-BR": "Dourado: corpo amarelo-claro",
+        "ru": "Золотистый: Светло-жёлтое тело",
+        "zh-CN": "金色：淡黄色身体",
+        "th": "สีทอง: ลำตัวสีเหลืองอ่อน",
+        "zh-TW": "金色：淡黃色身體"
+       },
+       "after": {
+        "de": "Goldene Farbvariante: Blassgelber Körper",
+        "en": "Golden Morph: Pale yellow body",
+        "fr": "Variété dorée : corps jaune pâle",
+        "it": "Variante dorata: corpo giallo chiaro",
+        "es": "Variedad dorada: cuerpo amarillo pálido",
+        "cs": "Zlatá forma: Světle žluté tělo",
+        "da": "Gylden morf: Lysegul krop",
+        "nl": "Gouden morf: Lichtgeel lichaam",
+        "ja": "ゴールデン変異型: 薄黄色の体",
+        "ko": "황금 변이: 옅은 노란색 몸",
+        "pl": "Odmiana złota: Jasnożółte ciało",
+        "pt-BR": "Morfo Dourado: corpo amarelo-claro",
+        "ru": "Золотая морфа: Бледно-жёлтое тело",
+        "zh-CN": "金色变体：淡黄色身体",
+        "th": "มอร์ฟสีทอง: ลำตัวสีเหลืองอ่อน",
+        "zh-TW": "金色變體：淡黃色身體"
+       },
+       "beforeImg": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/05475603/Gourami_Giant_headshot_Erythristic.png",
+       "afterImg": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/05475603/Gourami_Giant_headshot_Erythristic.png"
+      },
+      {
+       "animal": "sumatra-tiger",
+       "field": "morph",
+       "before": {
+        "de": "Golden Tabby: Blassorangefarbenes Fell mit braunen Streifen",
+        "en": "Golden Tiger: Pale orange coat with brown stripes",
+        "fr": "Tigre doré : pelage orange clair à rayures marron",
+        "it": "Tigre dorata: manto arancione chiaro con strisce marroni",
+        "es": "Tigre dorado: pelaje naranja pálido con rayas marrones",
+        "cs": "Zlatý tygr: Světle oranžová srst s hnědými pruhy",
+        "da": "Gylden tiger: Lys orange pels med brune striber",
+        "nl": "Gouden tijger: Lichtoranje vacht met bruine strepen",
+        "ja": "ゴールデンタイガー: 茶色の縞模様が入ったライトオレンジの被毛",
+        "ko": "황금 호랑이: 갈색 줄무늬가 있는 옅은 주황색 털",
+        "pl": "Złoty tygrys: Jasnopomarańczowa sierść z brązowymi pręgami",
+        "pt-BR": "Tigre Dourado: pelagem laranja-clara com listras marrons",
+        "ru": "Золотой тигр: Светло-оранжевая шерсть с коричневыми полосами",
+        "zh-CN": "金虎：带有棕色条纹的浅橙色毛皮",
+        "th": "เสือสีทอง: ขนสีส้มอ่อนพร้อมลายทางสีน้ำตาล",
+        "zh-TW": "金虎：帶有棕色條紋的淺橙色毛皮"
+       },
+       "after": {
+        "de": "Goldene Farbvariante: Blassorangefarbenes Fell mit braunen Streifen",
+        "en": "Golden Morph: Pale orange coat with brown stripes",
+        "fr": "Variété dorée : pelage orange clair à rayures marron",
+        "it": "Variante dorata: manto arancione chiaro con strisce marroni",
+        "es": "Variedad dorada: pelaje naranja pálido con rayas marrones",
+        "cs": "Zlatá forma: Světle oranžová srst s hnědými pruhy",
+        "da": "Gylden morf: Lys orange pels med brune striber",
+        "nl": "Gouden morf: Lichtoranje vacht met bruine strepen",
+        "ja": "ゴールデン変異型: 茶色の縞模様が入ったライトオレンジの被毛",
+        "ko": "황금 변이: 갈색 줄무늬가 있는 옅은 주황색 털",
+        "pl": "Odmiana złota: Jasnopomarańczowe futro z brązowymi pasami",
+        "pt-BR": "Morfo Dourado: pelagem laranja-clara com listras marrons",
+        "ru": "Золотая морфа: Светло-оранжевый мех с коричневыми полосами",
+        "zh-CN": "金色变体：带有褐色条纹的浅橙色毛皮",
+        "th": "มอร์ฟสีทอง: ขนสีส้มอ่อนพร้อมลายสีน้ำตาล",
+        "zh-TW": "金色變體：帶有褐色條紋的淺橙色毛皮"
+       },
+       "beforeImg": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/a76b1ada/Tiger_Sumatran_headshot_Erythristic.png",
+       "afterImg": "https://hosting.zaonce.net/websites/planet-zoo-2/animals/a76b1ada/Tiger_Sumatran_headshot_Erythristic.png"
+      }
+     ]
+    },
+    {
+     "kind": "changed",
+     "texts": {
+      "de": "Weitere Werte an die offizielle Zoopedia angepasst.",
+      "en": "Further values updated to match the official Zoopedia.",
+      "fr": "Autres valeurs mises à jour selon la Zoopedia officielle.",
+      "it": "Altri valori aggiornati secondo la Zoopedia ufficiale.",
+      "es": "Otros valores actualizados según la Zoopedia oficial.",
+      "cs": "Další hodnoty upraveny podle oficiální encyklopedie Zoopedia.",
+      "da": "Yderligere værdier tilpasset den officielle Zoopedia.",
+      "nl": "Overige waarden aangepast aan de officiële Zoopedia.",
+      "ja": "その他の数値を公式ズーペディアに合わせて更新しました。",
+      "ko": "기타 수치를 공식 Zoopedia에 맞춰 업데이트했습니다.",
+      "pl": "Pozostałe wartości dostosowano do oficjalnej encyklopedii Zoopedia.",
+      "pt-BR": "Outros valores atualizados de acordo com a Zoopedia oficial.",
+      "ru": "Прочие значения обновлены в соответствии с официальной Zoopedia.",
+      "zh-CN": "其他数值已根据官方动物园百科更新。",
+      "th": "ปรับค่าอื่น ๆ ให้ตรงกับซูพีเดียอย่างเป็นทางการ",
+      "zh-TW": "其他數值已依據官方動物園百科更新。"
+     },
+     "animals": [
+      "indischer-riesenskorpion",
+      "indo-pazifischer-leopardenhai",
+      "kleiner-panda",
+      "afrikanischer-strauss",
+      "wolf"
+     ],
+     "details": [
+      {
+       "animal": "indischer-riesenskorpion",
+       "field": "value",
+       "label": "col.litter",
+       "before": "2-6",
+       "after": "1-4"
+      },
+      {
+       "animal": "indo-pazifischer-leopardenhai",
+       "field": "value",
+       "label": "col.deep",
+       "before": "1 Tier: 36 m² / 2 Tiere: 54 m²",
+       "after": "1 Tier: 72 m² / 2 Tiere: 108 m²"
+      },
+      {
+       "animal": "indo-pazifischer-leopardenhai",
+       "field": "value",
+       "label": "col.litter",
+       "before": "2-6",
+       "after": "1-4"
+      },
+      {
+       "animal": "kleiner-panda",
+       "field": "value",
+       "label": "col.climbProof",
+       "before": "Ja",
+       "after": "Nein"
+      },
+      {
+       "animal": "afrikanischer-strauss",
+       "field": "value",
+       "label": "col.roles",
+       "before": "Weidetiere, Mittelgroße Beute, Mittelgroße Beute (Unterwasser), Samenverbreiter (Boden)",
+       "after": "Weidetiere, Mittelgroße Beute, Samenverbreiter (Boden)"
+      },
+      {
+       "animal": "wolf",
+       "field": "value",
+       "label": "col.temp",
+       "before": "-18 – 29 °C",
+       "after": "-18 – 41 °C"
+      }
+     ]
+    },
+    {
+     "kind": "site",
+     "texts": {
+      "de": "Neu auf der Seite: Update-Fenster, NEU- und GEÄNDERT-Markierungen in den Übersichten, Filter „Letztes Update“ und diese Patchnotes.",
+      "en": "New on the site: update window, NEW and CHANGED labels in the overviews, a “Latest update” filter and these patch notes.",
+      "fr": "Nouveau sur le site : fenêtre de mise à jour, marqueurs NOUVEAU et MODIFIÉ dans les aperçus, filtre « Dernière mise à jour » et ces notes de patch.",
+      "it": "Novità sul sito: finestra degli aggiornamenti, etichette NUOVO e MODIFICATO nelle panoramiche, filtro «Ultimo aggiornamento» e queste note sulla patch.",
+      "es": "Novedades en el sitio: ventana de actualizaciones, etiquetas NUEVO y CAMBIADO en las vistas generales, filtro «Última actualización» y estas notas del parche.",
+      "cs": "Novinky na webu: okno aktualizací, štítky NOVÉ a ZMĚNĚNO v přehledech, filtr „Poslední aktualizace“ a tyto poznámky k aktualizaci.",
+      "da": "Nyt på siden: opdateringsvindue, NY- og ÆNDRET-mærker i oversigterne, filteret »Seneste opdatering« og disse patchnoter.",
+      "nl": "Nieuw op de site: updatevenster, NIEUW- en GEWIJZIGD-labels in de overzichten, het filter ‘Laatste update’ en deze patchnotes.",
+      "ja": "サイトの新機能：アップデートウィンドウ、一覧の「新着」「変更」マーク、「最新アップデート」フィルター、そしてこのパッチノート。",
+      "ko": "사이트 새 기능: 업데이트 창, 목록의 신규·변경 표시, ‘최근 업데이트’ 필터, 그리고 이 패치 노트.",
+      "pl": "Nowości na stronie: okno aktualizacji, oznaczenia NOWE i ZMIENIONE w przeglądach, filtr „Ostatnia aktualizacja” i ta lista zmian.",
+      "pt-BR": "Novidades no site: janela de atualizações, marcadores NOVO e ALTERADO nas visões gerais, filtro “Última atualização” e estas notas de atualização.",
+      "ru": "Новое на сайте: окно обновлений, метки НОВОЕ и ИЗМЕНЕНО в обзорах, фильтр «Последнее обновление» и этот список изменений.",
+      "zh-CN": "网站新功能：更新窗口、总览中的“新增”和“变更”标记、“最新更新”筛选器，以及这份更新说明。",
+      "th": "ใหม่บนเว็บไซต์: หน้าต่างอัปเดต ป้าย “ใหม่” และ “เปลี่ยนแปลง” ในหน้าภาพรวม ตัวกรอง “อัปเดตล่าสุด” และบันทึกแพตช์นี้",
+      "zh-TW": "網站新功能：更新視窗、總覽中的「新增」與「變更」標記、「最新更新」篩選器，以及這份更新說明。"
+     }
+    },
+    {
+     "kind": "site",
+     "texts": {
+      "de": "Das Geschenk-Symbol gibt es jetzt auch für Tiere aus kostenlosen Updates.",
+      "en": "The gift icon is now also shown for animals from free updates.",
+      "fr": "L'icône cadeau s'affiche désormais aussi pour les animaux des mises à jour gratuites.",
+      "it": "L'icona del regalo ora viene mostrata anche per gli animali degli aggiornamenti gratuiti.",
+      "es": "El icono de regalo ahora también aparece en los animales de actualizaciones gratuitas.",
+      "cs": "Ikona dárku se nyní zobrazuje i u zvířat z bezplatných aktualizací.",
+      "da": "Gaveikonet vises nu også for dyr fra gratis opdateringer.",
+      "nl": "Het cadeau-icoon wordt nu ook getoond bij dieren uit gratis updates.",
+      "ja": "無料アップデートで追加された動物にもギフトアイコンが表示されるようになりました。",
+      "ko": "이제 무료 업데이트로 추가된 동물에도 선물 아이콘이 표시돼요.",
+      "pl": "Ikona prezentu jest teraz wyświetlana również przy zwierzętach z darmowych aktualizacji.",
+      "pt-BR": "O ícone de presente agora também aparece para animais de atualizações gratuitas.",
+      "ru": "Значок подарка теперь отображается и у животных из бесплатных обновлений.",
+      "zh-CN": "免费更新中的动物现在也会显示礼物图标。",
+      "th": "ตอนนี้สัตว์จากอัปเดตฟรีก็แสดงไอคอนของขวัญด้วย",
+      "zh-TW": "免費更新中的動物現在也會顯示禮物圖示。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "2026-10-20_1.0.5.1023906",
+   "date": "2026-10-20",
+   "version": "1.0.5.1023906",
+   "items": [
+    {
+     "kind": "changed",
+     "texts": {
+      "de": "Farbmorphen werden jetzt in allen 17 Sprachen angezeigt.",
+      "en": "Colour morphs are now shown in all 17 languages.",
+      "fr": "Les morphes de couleur s'affichent désormais dans les 17 langues.",
+      "it": "Le varianti di colore ora vengono mostrate in tutte le 17 lingue.",
+      "es": "Los morfos de color ahora se muestran en los 17 idiomas.",
+      "cs": "Barevné variace se nyní zobrazují ve všech 17 jazycích.",
+      "da": "Farvevarianter vises nu på alle 17 sprog.",
+      "nl": "Kleurvarianten worden nu in alle 17 talen weergegeven.",
+      "ja": "カラーモーフが全17言語で表示されるようになりました。",
+      "ko": "이제 색상 변이가 17개 언어 모두로 표시돼요.",
+      "pl": "Warianty kolorystyczne są teraz wyświetlane we wszystkich 17 językach.",
+      "pt-BR": "Os morfos de cor agora aparecem nos 17 idiomas.",
+      "ru": "Цветовые морфы теперь отображаются на всех 17 языках.",
+      "zh-CN": "颜色变异现已支持全部 17 种语言显示。",
+      "th": "ตอนนี้มอร์ฟสีแสดงได้ครบทั้ง 17 ภาษา",
+      "zh-TW": "顏色變異現在以全部 17 種語言顯示。"
+     }
+    },
+    {
+     "kind": "site",
+     "texts": {
+      "de": "Alle Übersetzungen geprüft und vervollständigt.",
+      "en": "All translations checked and completed.",
+      "fr": "Toutes les traductions ont été vérifiées et complétées.",
+      "it": "Tutte le traduzioni sono state controllate e completate.",
+      "es": "Todas las traducciones revisadas y completadas.",
+      "cs": "Všechny překlady zkontrolovány a doplněny.",
+      "da": "Alle oversættelser er gennemgået og færdiggjort.",
+      "nl": "Alle vertalingen gecontroleerd en aangevuld.",
+      "ja": "すべての翻訳を確認し、補完しました。",
+      "ko": "모든 번역을 검토하고 보완했어요.",
+      "pl": "Wszystkie tłumaczenia sprawdzone i uzupełnione.",
+      "pt-BR": "Todas as traduções revisadas e completadas.",
+      "ru": "Все переводы проверены и дополнены.",
+      "zh-CN": "已检查并补全所有翻译。",
+      "th": "ตรวจสอบและเติมคำแปลทั้งหมดครบแล้ว",
+      "zh-TW": "已檢查並補齊所有翻譯。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "2026-10-14_1.0.3.1011968",
+   "date": "2026-10-14",
+   "version": "1.0.3.1011968",
+   "items": [
+    {
+     "kind": "new",
+     "texts": {
+      "de": "Die Zoopedia für Planet Zoo 2 ist online: 136 Tierarten mit allen Gehege-Anforderungen, Filtern, Gehege-Planer und Zooplaner.",
+      "en": "The Zoopedia for Planet Zoo 2 is online: 136 species with all habitat requirements, filters, habitat planner and zoo planner.",
+      "fr": "La Zoopedia pour Planet Zoo 2 est en ligne : 136 espèces avec toutes les exigences d'habitat, des filtres, un planificateur d'habitat et un planificateur de zoo.",
+      "it": "La Zoopedia per Planet Zoo 2 è online: 136 specie con tutti i requisiti dell'habitat, filtri, pianificatore di habitat e pianificatore dello zoo.",
+      "es": "La Zoopedia de Planet Zoo 2 ya está en línea: 136 especies con todos los requisitos de hábitat, filtros, planificador de hábitats y planificador del zoo.",
+      "cs": "Zoopedia pro Planet Zoo 2 je online: 136 druhů se všemi požadavky na výběh, filtry, plánovačem výběhů a plánovačem zoo.",
+      "da": "Zoopedia til Planet Zoo 2 er online: 136 arter med alle habitatkrav, filtre, habitatplanlægger og zooplanlægger.",
+      "nl": "De Zoopedia voor Planet Zoo 2 is online: 136 diersoorten met alle verblijfseisen, filters, verblijfsplanner en dierentuinplanner.",
+      "ja": "Planet Zoo 2のZoopediaを公開しました：全136種の生息地条件、フィルター、生息地プランナー、動物園プランナーを搭載。",
+      "ko": "Planet Zoo 2용 Zoopedia가 오픈했어요: 136종의 모든 서식지 요구 사항, 필터, 서식지 플래너, 동물원 플래너를 제공해요.",
+      "pl": "Zoopedia dla Planet Zoo 2 jest już online: 136 gatunków ze wszystkimi wymaganiami wybiegu, filtrami, planerem wybiegów i planerem zoo.",
+      "pt-BR": "A Zoopedia de Planet Zoo 2 está no ar: 136 espécies com todos os requisitos de habitat, filtros, planejador de habitat e planejador de zoológico.",
+      "ru": "Zoopedia для Planet Zoo 2 онлайн: 136 видов со всеми требованиями к вольеру, фильтрами, планировщиком вольеров и планировщиком зоопарка.",
+      "zh-CN": "Planet Zoo 2 的 Zoopedia 已上线：136 个物种，包含全部栖息地需求、筛选器、栖息地规划器和动物园规划器。",
+      "th": "Zoopedia สำหรับ Planet Zoo 2 เปิดให้ใช้งานแล้ว: 136 สายพันธุ์พร้อมข้อกำหนดที่อยู่อาศัยทั้งหมด ตัวกรอง ตัววางแผนที่อยู่อาศัย และตัววางแผนสวนสัตว์",
+      "zh-TW": "Planet Zoo 2 的 Zoopedia 上線了：136 個物種，包含所有棲地需求、篩選器、棲地規劃工具和動物園規劃工具。"
+     }
+    },
+    {
+     "kind": "site",
+     "texts": {
+      "de": "Farbmorphen mit Beispielbildern, Vivarium-Bauformen und Besucherzähler.",
+      "en": "Colour morphs with example images, vivarium shapes and a visitor counter.",
+      "fr": "Morphes de couleur avec images d'exemple, formes de vivarium et compteur de visiteurs.",
+      "it": "Varianti di colore con immagini di esempio, forme dei vivarium e contatore visitatori.",
+      "es": "Morfos de color con imágenes de ejemplo, formas de vivario y contador de visitas.",
+      "cs": "Barevné variace s ukázkovými obrázky, tvary vivárií a počítadlo návštěv.",
+      "da": "Farvevarianter med eksempelbilleder, vivarieformer og en besøgstæller.",
+      "nl": "Kleurvarianten met voorbeeldafbeeldingen, vivariumvormen en een bezoekersteller.",
+      "ja": "サンプル画像付きのカラーモーフ、ビバリウムの形状、訪問者カウンター。",
+      "ko": "예시 이미지가 포함된 색상 변이, 비바리움 형태, 방문자 카운터.",
+      "pl": "Warianty kolorystyczne z obrazami przykładowymi, kształty wiwariów i licznik odwiedzin.",
+      "pt-BR": "Morfos de cor com imagens de exemplo, formatos de vivário e contador de visitantes.",
+      "ru": "Цветовые морфы с изображениями-примерами, формы вивариев и счётчик посетителей.",
+      "zh-CN": "带示例图片的颜色变异、饲养箱形状和访客计数器。",
+      "th": "มอร์ฟสีพร้อมรูปตัวอย่าง รูปทรงตู้วิวาเรียม และตัวนับผู้เข้าชม",
+      "zh-TW": "附範例圖片的顏色變異、生態箱形狀和訪客計數器。"
+     }
+    }
+   ]
+  }
+ ]
+}

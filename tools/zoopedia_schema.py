@@ -48,6 +48,9 @@ NAME_LANGS = [("en", "English"), ("fr", "Français"), ("it", "Italiano"), ("es",
               ("ru", "Русский"), ("zh-CN", "简体中文"), ("es-419", "Español (Latinoamérica)"), ("th", "ไทย"), ("zh-TW", "繁體中文")]
 NAMES_SHEET = "Tiernamen"
 MORPHS_SHEET = "Farbmorphen (Sprachen)"
+PATCH_SHEET = "Patchnotes"
+PATCH_KINDS = [("new", "Neu"), ("changed", "Geändert"), ("fixed", "Behoben"), ("site", "Webseite")]
+PATCH_FIELDS = [("neutral", "Zusammenleben"), ("thriving", "Zusammenleben (Bonus)"), ("morph", "Farbmorph")]
 MAIN_SHEET = "Alle Tiere"
 FIRST_ROW = 5
 

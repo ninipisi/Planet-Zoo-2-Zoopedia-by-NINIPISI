@@ -333,6 +333,125 @@ def read_morph_texts(wb):
     return out
 
 
+def read_patchnotes(wb, animals):
+    """Blatt „Patchnotes“ -> [{id, date, version, items: [{kind, animals, img, texts, details}]}], neuestes Update zuerst.
+    Spalten (an der Überschrift erkannt): Datum | Version | Spiel-Update (offiziell, optional) | Art (Neu/Geändert/Behoben/Webseite/Detail) | Tierart(en) | Bild (optional) |
+    Feld (nur bei Detail) | Vorher | Nachher | Bild vorher | Deutsch (de) | English (en) | …
+    Eine Zeile je Punkt; gleiches Datum + Version = ein Update. „Detail“-Zeilen gehören zum Punkt darüber und zeigen vorher → jetzt für eine Tierart."""
+    if Z.PATCH_SHEET not in wb.sheetnames:
+        return []
+    ws = wb[Z.PATCH_SHEET]
+    header = [Z.norm_head(clean(c)) for c in next(ws.iter_rows(min_row=1, max_row=1, values_only=True))]
+    def col(*names):
+        for n in names:
+            n = Z.norm_head(n)
+            for i, hd in enumerate(header):
+                if hd.startswith(n):
+                    return i
+        return None
+    C = {"date": col("Datum"), "ver": col("Version"), "game": col("Spiel-Update"), "kind": col("Art"), "animals": col("Tierart"), "img": col("Bild (optional)", "Bild"),
+         "field": col("Feld"), "before": col("Vorher"), "after": col("Nachher"), "imgb": col("Bild vorher")}
+    langs = {}
+    raw_header = [clean(c) for c in next(ws.iter_rows(min_row=1, max_row=1, values_only=True))]
+    for i, hname in enumerate(raw_header):
+        for code, label in Z.NAME_LANGS + [("de", "Deutsch")]:
+            if hname == Z.name_head(code, label) or hname == code:
+                langs[i] = code
+    by_name = {a["name"].lower(): a["id"] for a in animals}
+    kinds = {lbl.lower(): k for k, lbl in Z.PATCH_KINDS}
+    kinds.update({k: k for k, _ in Z.PATCH_KINDS})
+    kinds["detail"] = "detail"
+    fields = {lbl.lower(): k for k, lbl in Z.PATCH_FIELDS}
+    # Überschriften der Seite (deutsch) -> Übersetzungsschlüssel, für Detail-Zeilen mit anderen Werten
+    value_labels = {}
+    tsv = os.path.join(Z.ROOT, "i18n", "translations.tsv")
+    if os.path.exists(tsv):
+        for line in open(tsv, encoding="utf-8"):
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) > 1 and parts[0].startswith("col.") and parts[1]:
+                value_labels.setdefault(parts[1].lower(), parts[0])
+    rel, last = {}, None
+    get = lambda row, k: clean(row[C[k]]) if C[k] is not None and C[k] < len(row) else None
+
+    def names(txt, where):
+        ids = []
+        for nm in [x.strip() for x in str(txt or "").split(",") if x.strip() and x.strip().lower() != "keine"]:
+            aid = by_name.get(re.sub(r"\s+", " ", nm).lower())
+            if aid:
+                ids.append(aid)
+            else:
+                err(where, f"Tierart „{nm}“ gibt es im Blatt „{Z.MAIN_SHEET}“ nicht")
+        return ids
+
+    for r, row in enumerate(ws.iter_rows(min_row=2, values_only=True), start=2):
+        if not row or not any(clean(v) not in (None, "") for v in row):
+            continue
+        where = f"{Z.PATCH_SHEET} (Zeile {r})"
+        kind = kinds.get(str(get(row, "kind") or "").strip().lower())
+        if not kind:
+            err(where, f"Art „{get(row, 'kind')}“ unbekannt (erlaubt: {', '.join(l for _, l in Z.PATCH_KINDS)}, Detail)")
+            continue
+        if kind == "detail":
+            if not last:
+                err(where, "Detail-Zeile ohne Punkt darüber")
+                continue
+            ftxt = str(get(row, "field") or "").strip()
+            field = fields.get(ftxt.lower())
+            label = None
+            if not field and ftxt.lower() in value_labels:  # beliebiger anderer Wert, z. B. „Wurfgröße“, „Kletterschutz“
+                field, label = "value", value_labels[ftxt.lower()]
+            ids = names(get(row, "animals"), where)
+            if not field or len(ids) != 1:
+                err(where, f"Detail braucht genau eine Tierart und ein Feld ({', '.join(l for _, l in Z.PATCH_FIELDS)} oder eine Spaltenüberschrift der Seite, z. B. Wurfgröße)")
+                continue
+            d = {"animal": ids[0], "field": field}
+            if label:
+                d["label"] = label
+            if field in ("neutral", "thriving"):
+                d["before"], d["after"] = names(get(row, "before"), where), names(get(row, "after"), where)
+            elif field == "value":
+                d["before"], d["after"] = str(get(row, "before") or ""), str(get(row, "after") or "")
+            else:
+                d["before"] = {"de": str(get(row, "before") or "")}
+                d["after"] = {"de": str(get(row, "after") or "")}
+                for i, code in langs.items():
+                    v = clean(row[i]) if i < len(row) else None
+                    if code != "de" and v and "→" in str(v):
+                        b_, a_ = str(v).split("→", 1)
+                        d["before"][code], d["after"][code] = b_.strip(), a_.strip()
+                if get(row, "imgb"):
+                    d["beforeImg"] = str(get(row, "imgb")).strip()
+                if get(row, "img"):
+                    d["afterImg"] = str(get(row, "img")).strip()
+            last.setdefault("details", []).append(d)
+            continue
+        dv = row[C["date"]] if C["date"] is not None else None
+        if isinstance(dv, (datetime.date, datetime.datetime)):
+            date = dv.strftime("%Y-%m-%d")
+        else:
+            m = re.match(r"^\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s*$", str(clean(dv) or ""))
+            if not m:
+                err(where, "Datum fehlt oder ist ungültig (z. B. 17.12.2026)")
+                continue
+            date = f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+        version = str(get(row, "ver") or "").strip()
+        ids = names(get(row, "animals"), where)
+        texts = {code: str(clean(row[i])) for i, code in langs.items() if i < len(row) and clean(row[i])}
+        if "de" not in texts:
+            err(where, "deutscher Text fehlt")
+            continue
+        item = {"kind": kind, "texts": texts}
+        if get(row, "game"):
+            item["game"] = str(get(row, "game")).strip()
+        if ids:
+            item["animals"] = ids
+        if get(row, "img"):
+            item["img"] = str(get(row, "img")).strip()
+        rel.setdefault((date, version), {"id": f"{date}_{version}" if version else date, "date": date, "version": version, "items": []})["items"].append(item)
+        last = item
+    return sorted(rel.values(), key=lambda x: (x["date"], x["version"]), reverse=True)
+
+
 def read_info(wb, key):
     """Blatt „Info“: Wert der Zeile mit der Angabe „key“ (z. B. Version, GoatCounter-Code)."""
     if "Info" not in wb.sheetnames:
@@ -394,6 +513,11 @@ def read_animals(wb, dlc_by_name, image_dir):
             a["gift"] = True
             if m.group(1):
                 a["giftYear"] = int(m.group(1))
+        elif re.match(r"^\s*(?:kostenloses\s+)?update\s*v?\s*([\d.]+)\s*$", str(pack), re.I):
+            # Tiere aus einem kostenlosen Spiel-Update (z. B. „Kostenloses Update 1.013“) – Geschenk-Symbol, gehören zum Basisspiel
+            a["dlc"] = "base"
+            a["gift"] = True
+            a["giftUpdate"] = re.match(r"^\s*(?:kostenloses\s+)?update\s*v?\s*([\d.]+)\s*$", str(pack), re.I).group(1)
         else:
             did = dlc_by_name.get(str(pack).lower())
             if not did:
@@ -537,6 +661,7 @@ def main():
             a["names"] = n
         else:
             untranslated += 1
+    patch = read_patchnotes(wb, animals)
     mt = read_morph_texts(wb)
     open_morphs = 0
     for a in animals:
@@ -568,6 +693,8 @@ def main():
 
     animals = [prune(a) for a in sorted(animals, key=lambda a: a["id"])]
     Z.save_json(meta.get("animalsFile", "data/tiere.json"), {"animals": animals})
+    meta["patchFile"] = meta.get("patchFile", "data/patchnotes.json")
+    Z.save_json(meta["patchFile"], {"_comment": "Wird aus dem Excel-Blatt „Patchnotes“ erzeugt – neuestes Update zuerst.", "releases": patch})
     Z.save_json(meta.get("compatFile", "data/compat.json"), {
         "_comment": "Wird aus der Excel (Spalten „Zusammenleben“) erzeugt. benefit: a profitiert von b; neutral: verträglich ohne Bonus. Nicht aufgeführte Paare können nicht zusammenleben.",
         "pairs": pairs})
@@ -593,7 +720,7 @@ def main():
     else:
         meta.pop("counter", None)
     Z.save_json("data/meta.json", meta)
-    print("Daten geschrieben: data/tiere.json, data/compat.json, data/meta.json")
+    print("Daten geschrieben: data/tiere.json, data/compat.json, data/meta.json, data/patchnotes.json")
 
 
 if __name__ == "__main__":

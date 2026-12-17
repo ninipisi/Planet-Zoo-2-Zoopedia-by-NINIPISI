@@ -142,14 +142,14 @@
 
   function emptyFilter() {
     return { search: "", status: [], continents: [], biomes: [], roles: [], tempFrom: null, tempTo: null, tempExact: false,
-             sizeMax: null, sizeOp: "le", climbProof: "any", walk: "any", gift: false, owned: "any" };
+             sizeMax: null, sizeOp: "le", climbProof: "any", walk: "any", gift: false, owned: "any", upd: "any" };
   }
 
   function isFilterActive(f) {
     if (!f) return false;
     return !!(f.search && f.search.trim()) || (f.status && f.status.length) || (f.continents && f.continents.length) ||
       (f.biomes && f.biomes.length) || (f.roles && f.roles.length) || isNum(f.tempFrom) || isNum(f.tempTo) || isNum(f.sizeMax) ||
-      (f.climbProof && f.climbProof !== "any") || (f.walk && f.walk !== "any") || !!f.gift || (f.owned && f.owned !== "any");
+      (f.climbProof && f.climbProof !== "any") || (f.walk && f.walk !== "any") || !!f.gift || (f.owned && f.owned !== "any") || (f.upd && f.upd !== "any");
   }
 
   /* Suche: im Namen der gewählten Sprache und im deutschen Namen.
@@ -181,6 +181,10 @@
     if (f.walk === "yes" && a.walkthrough !== true) return false;
     if (f.walk === "no" && a.walkthrough !== false) return false;
     if (f.gift && !a.gift) return false;
+    /* Letztes Update: a._upd = "new" | "changed" (wird beim Laden aus den Patchnotes gesetzt) */
+    if (f.upd === "new" && a._upd !== "new") return false;
+    if (f.upd === "changed" && a._upd !== "changed") return false;
+    if (f.upd === "both" && !a._upd) return false;
     if (opts.owned && f.owned === "yes" && !opts.owned.has(a.id)) return false;
     if (opts.owned && f.owned === "no" && opts.owned.has(a.id)) return false;
     return true;

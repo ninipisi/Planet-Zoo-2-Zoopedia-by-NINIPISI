@@ -218,8 +218,15 @@
     if (v == null) return null;
     return h("img", { class: "walk-ic", src: asset(v ? "assets/icons/haken.svg" : "assets/icons/kreuz.svg"), alt: t(v ? "walk.yes" : "walk.no"), title: t(v ? "walk.yes" : "walk.no") });
   }
-  function giftImg(extraTitle) {
-    return h("img", { class: "gift", src: asset("assets/geschenk.png"), alt: t("gift.hint"), title: t("gift.hint") + (extraTitle || "") });
+  /* Geschenk-Tiere: Jubiläumstiere (giftYear) oder Tiere aus einem kostenlosen Update (giftUpdate) */
+  function giftText(a) {
+    if (!a) return t("gift.any");
+    if (a.giftUpdate) return t("gift.update", { v: a.giftUpdate });
+    return t("gift.hint") + (a.giftYear ? " (" + a.giftYear + ")" : "");
+  }
+  function giftImg(a) {
+    const txt = giftText(a);
+    return h("img", { class: "gift", src: asset("assets/geschenk.png"), alt: txt, title: txt });
   }
   /* Zooplaner: aktueller Zoo und seine Tiere */
   function curZoo() { return S.state.zoos.find(z => z.id === S.state.zoo) || S.state.zoos[0]; }
@@ -249,6 +256,7 @@
       S.meta = meta; S.i18n = i18n;
       const loads = [getJSON(meta.animalsFile || "data/tiere.json").then(d => { S.all = (d && d.animals) || []; S.all.forEach(a => { S.byId[a.id] = a; }); })];
       if (meta.compatFile) loads.push(getJSON(meta.compatFile).then(d => { S.compat = d || { pairs: [] }; }).catch(() => {}));
+      loads.push(getJSON(meta.patchFile || "data/patchnotes.json").then(d => { S.patch = (d && Array.isArray(d.releases)) ? d.releases : []; }).catch(() => { S.patch = []; }));
       await Promise.all(loads);
     } catch (e) {
       $("view").innerHTML = "";
@@ -258,7 +266,10 @@
       ]));
       return;
     }
+    let firstVisit = true;
+    try { firstVisit = !localStorage.getItem(STORE_KEY); } catch (e) { /* egal */ }
     S.state = loadState();
+    preparePatch(firstVisit);
     save();
     const fromHash = location.hash.replace("#", "");
     /* Beim Öffnen immer die Startseite – außer der Link zeigt direkt auf einen Tab (z. B. …/#aquarium) */
@@ -268,6 +279,7 @@
     countVisit();
     bindStatic();
     renderAll();
+    if (S.patchUnseen.length) setTimeout(() => openPatchNotes(true), 400);
     window.addEventListener("hashchange", () => {
       const id = location.hash.replace("#", "");
       if ((id === PLANNER || id === HOME || catById(id)) && id !== S.state.tab) { S.state.tab = id; save(); renderTabs(); renderView(); }
@@ -277,6 +289,154 @@
       const onChange = () => { if (S.state.theme === "system") applyTheme(); };
       if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
     }
+  }
+
+  /* ---------- Patchnotes, Update-Fenster und NEU/GEÄNDERT-Markierungen ----------
+     data/patchnotes.json (aus dem Excel-Blatt „Patchnotes“): releases = [{ id, date, version, items: [{ kind, animals, img, texts }] }], neueste zuerst.
+     S.state.seenPatch  = id des zuletzt gesehenen Updates (Update-Fenster)
+     S.state.seenTabs   = { Reiter-id: id } – NEU/GEÄNDERT erscheint nur beim ersten Besuch eines Reiters nach einem Update */
+  function preparePatch(firstVisit) {
+    S.patch = S.patch || [];
+    const latest = S.patch.length ? S.patch[0].id : null;
+    if (!S.state.seenTabs || typeof S.state.seenTabs !== "object") S.state.seenTabs = {};
+    if (firstVisit) { /* Erstbesucher kennen ohnehin alles neu – kein Update-Fenster, keine Bänder */
+      S.state.seenPatch = latest;
+      S.meta.categories.forEach(c => { S.state.seenTabs[c.id] = latest; });
+    }
+    const unseenSince = seen => {
+      if (!latest || seen === latest) return [];
+      const i = S.patch.findIndex(r => r.id === seen);
+      return i < 0 ? [S.patch[0]] : S.patch.slice(0, i); // unbekannt (z. B. vor Einführung der Patchnotes): nur das neueste Update
+    };
+    S.patchUnseenFor = unseenSince;
+    S.patchUnseen = unseenSince(S.state.seenPatch);
+    S.ribbons = {};
+    /* Filter „Letztes Update“: neuestes Update, in dem Tierarten vorkommen */
+    S.updRelease = S.patch.find(r => (r.items || []).some(it => (it.animals || []).length)) || null;
+    S.all.forEach(a => { delete a._upd; });
+    if (S.updRelease) S.updRelease.items.forEach(it => (it.animals || []).forEach(id => {
+      const a = S.byId[id]; if (!a) return;
+      if (it.kind === "new") a._upd = "new"; else if (it.kind === "changed" && a._upd !== "new") a._upd = "changed";
+    }));
+  }
+  /* Bänder für einen Reiter: einmal pro Seitenaufruf berechnen, danach gilt der Reiter als gesehen */
+  function ribbonsFor(cat) {
+    if (S.ribbons[cat.id]) return S.ribbons[cat.id];
+    const map = {};
+    S.patchUnseenFor(S.state.seenTabs[cat.id]).slice().reverse().forEach(r => (r.items || []).forEach(it => (it.animals || []).forEach(id => {
+      if (it.kind === "new") map[id] = "new"; else if (it.kind === "changed" && map[id] !== "new") map[id] = "changed";
+    })));
+    S.ribbons[cat.id] = map;
+    if (S.patch.length && S.state.seenTabs[cat.id] !== S.patch[0].id) { S.state.seenTabs[cat.id] = S.patch[0].id; save(); }
+    return map;
+  }
+  function ribbon(kind) {
+    return h("span", { class: "upd-ribbon " + kind, title: t(kind === "new" ? "ribbon.newHint" : "ribbon.changedHint"), text: t("ribbon." + kind) });
+  }
+  const patchText = it => { const tx = it.texts || {}, L = S.state.lang; return tx[L] || tx[FALLBACK[L]] || tx.en || tx.de || ""; };
+  function fmtDate(iso) {
+    try { return new Date(iso + "T12:00:00").toLocaleDateString(S.state.lang, { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return iso; }
+  }
+  function catOfAnimal(a) { return S.meta.categories.find(c => (a.types || []).indexOf(c.type) >= 0) || S.meta.categories[0]; }
+  function renderRelease(r) {
+    const order = ["new", "changed", "fixed", "site"];
+    const byKind = list => list.slice().sort((x, y) => order.indexOf(x.kind) - order.indexOf(y.kind));
+    /* Ein Seiten-Update kann mehrere offizielle Spiel-Updates/DLCs sammeln (Spalte „Spiel-Update“) – dann je Spiel-Update ein Abschnitt */
+    const games = [];
+    (r.items || []).forEach(it => { if (it.game && games.indexOf(it.game) < 0) games.push(it.game); });
+    const itemList = list => h("ul", { class: "patch-items" }, byKind(list).map(renderItem));
+    const body = games.length
+      ? games.map(g => h("section", { class: "patch-game" }, [h("h4", { class: "patch-game-h" }, ["🎮 ", g]), itemList(r.items.filter(it => it.game === g))]))
+          .concat((r.items || []).some(it => !it.game) ? [h("section", { class: "patch-game other" }, [h("h4", { class: "patch-game-h", text: t("patch.other") }), itemList(r.items.filter(it => !it.game))])] : [])
+      : [itemList(r.items || [])];
+    return h("article", { class: "patch-rel" }, [
+      h("header", { class: "patch-head" }, [h("span", { class: "patch-date", text: fmtDate(r.date) }), r.version ? h("span", { class: "patch-ver", text: t("patch.version", { v: r.version }) }) : null]),
+      ...body
+    ]);
+  }
+  function renderItem(it) {
+    const animals = (it.animals || []).map(id => S.byId[id]).filter(Boolean);
+    const pic = it.img || (it.kind === "new" && animals.length === 1 && animals[0].image ? "assets/tiere/" + animals[0].image + ".webp" : null);
+    const big = !!pic && it.kind === "new" && !it.img;
+    return h("li", { class: "patch-item k-" + it.kind + (big ? " big" : "") }, [
+      pic ? h("img", { class: big ? "patch-hero" : "patch-pic", src: asset(pic), alt: "", loading: "lazy" }) : null,
+      h("div", { class: "patch-txt" }, [
+        h("span", { class: "patch-kind k-" + it.kind, text: t("patch.kind." + it.kind) }),
+        h("p", { text: patchText(it) }),
+        (it.details || []).length ? h("div", { class: "patch-details" }, groupDetails(it.details))
+          : animals.length ? h("div", { class: "patch-animals" }, animals.map(animalChip)) : null
+      ])
+    ]);
+  }
+  function animalChip(a) {
+    return h("button", { type: "button", class: "patch-animal", title: t("patch.openAnimal"), onclick: () => openDetail(catOfAnimal(a), a) }, [
+      a.image ? h("img", { src: asset("assets/tiere/" + a.image + ".webp"), alt: "", loading: "lazy" }) : null,
+      h("span", { text: nameOf(a) }), a.gift ? giftImg(a) : null]);
+  }
+  /* Deutsche Werte aus der Excel (z. B. „Ja“, „3 Monate“, „Raubtiere“, „1 Tier“) in die gewählte Sprache bringen */
+  function localizeValue(v) {
+    v = String(v == null ? "" : v);
+    if (!S.deRev) {
+      S.deRev = {};
+      const de = (S.i18n && S.i18n.de) || {};
+      Object.keys(de).forEach(k => { if (/^(val|role|status|biome|continent|encl)\./.test(k) && de[k] && !(de[k] in S.deRev)) S.deRev[de[k]] = k; });
+    }
+    const TU = { jahr: "years", jahre: "years", monat: "months", monate: "months", woche: "weeks", wochen: "weeks", tag: "days", tage: "days" };
+    return v.split(/(,\s*|\s*\/\s*|;\s*)/).map(part => {
+      const m = part.match(/^(\d+)\s+(Jahre?|Monate?|Wochen?|Tage?)$/i);
+      if (m) return fmtTime([+m[1], TU[m[2].toLowerCase()]]);
+      if (S.deRev[part]) return t(S.deRev[part]);
+      return part.replace(/\b([12]) Tiere?\b/g, (x, n) => t(n === "1" ? "detail.oneAnimal" : "detail.twoAnimals"));
+    }).join("");
+  }
+  /* Details je Tierart bündeln: ein Kasten pro Tier (Zeile 1 Tier), darunter jede Änderung (Zeile 2 Punkt, Zeile 3 Inhalt) */
+  function groupDetails(list) {
+    const order = [], by = {};
+    list.forEach(d => { if (!by[d.animal]) { by[d.animal] = []; order.push(d.animal); } by[d.animal].push(d); });
+    return order.filter(id => S.byId[id]).map(id => h("div", { class: "pd" }, [h("div", { class: "pd-animal" }, animalChip(S.byId[id])), ...by[id].map(renderDetail)]));
+  }
+  /* Detail: vorher → jetzt für eine Tierart (Zusammenleben als Namensliste, Farbmorph mit Bild und Text) */
+  function renderDetail(d) {
+    const a = S.byId[d.animal];
+    if (!a) return null;
+    const label = h("span", { class: "pd-field", text: t(d.field === "morph" ? "detail.morphs" : d.field === "thriving" ? "compat.benefitsFrom" : "compat.neutral") });
+    let body;
+    if (d.field === "value") {
+      label.textContent = t(d.label);
+      body = h("div", { class: "pd-val" }, [h("span", { class: "pd-tag del" }, localizeValue(d.before)), h("span", { class: "pd-arrow", "aria-hidden": "true", text: "→" }),
+        h("span", { class: "pd-tag add" }, localizeValue(d.after))]);
+    } else if (d.field === "morph") {
+      const L = S.state.lang;
+      const txt = o => (o && (o[L] || o[FALLBACK[L]] || o.en || o.de)) || "";
+      const card = (o, img, cls) => {
+        const pic = h("span", { class: "morph-pic" });
+        if (img) { const im = h("img", { src: asset(img), alt: "", loading: "lazy", referrerpolicy: "no-referrer" });
+          im.addEventListener("error", () => { pic.innerHTML = ""; pic.appendChild(svg(PAW_SVG)); }); pic.appendChild(im); }
+        else pic.appendChild(svg(PAW_SVG));
+        return h("div", { class: "pd-morph " + cls }, [h("span", { class: "pd-when", text: t(cls === "old" ? "patch.before" : "patch.after") }), pic, h("span", { class: "pd-mtext", text: txt(o) })]);
+      };
+      body = h("div", { class: "pd-morphs" }, [card(d.before, d.beforeImg, "old"), h("span", { class: "pd-arrow", "aria-hidden": "true", text: "→" }), card(d.after, d.afterImg, "new")]);
+    } else {
+      /* Eine zusammengefasste Liste: alle Tierarten vorher + jetzt; entfallen = rot durchgestrichen, neu = grün mit „+“ */
+      const before = d.before || [], after = d.after || [];
+      const all = before.concat(after.filter(id => before.indexOf(id) < 0))
+        .sort((x, y) => nameOf(S.byId[x] || { name: x }).localeCompare(nameOf(S.byId[y] || { name: y }), S.state.lang));
+      const tag = id => { const o = S.byId[id], cls = after.indexOf(id) < 0 ? "del" : before.indexOf(id) < 0 ? "add" : "";
+        return h("span", { class: "pd-tag " + cls, text: (cls === "add" ? "+ " : cls === "del" ? "− " : "") + (o ? nameOf(o) : id) }); };
+      body = h("div", { class: "pd-tags" }, all.length ? all.map(tag) : [h("span", { class: "pd-tag none", text: t("patch.none") })]);
+    }
+    /* Zeile 2: was geändert wurde – Zeile 3: die Änderung */
+    return h("div", { class: "pd-change" }, [h("div", { class: "pd-head" }, label), body]);
+  }
+  /* news = true: Update-Fenster mit den noch nicht gesehenen Updates; sonst komplette Historie */
+  function openPatchNotes(news) {
+    const list = news ? S.patchUnseen : S.patch;
+    if (news) { S.state.seenPatch = S.patch.length ? S.patch[0].id : null; S.patchUnseen = []; save(); }
+    const foot = news
+      ? [h("button", { type: "button", class: "btn", text: t("patch.all"), onclick: () => openPatchNotes(false) }), closeBtn("patch.ok")]
+      : [closeBtn()];
+    openDialog({ title: [h("span", { class: "patch-ico", text: news ? "🎉 " : "📜 " }), t(news ? "patch.newsTitle" : "patch.title")],
+      body: list.length ? list.map(renderRelease) : [h("p", { class: "f-hint", text: t("patch.empty") })], foot, wide: true, cls: "patch" });
   }
 
   /* ---------- Statische Teile ---------- */
@@ -321,7 +481,9 @@
       h("div", { class: "kofi-text" }, [h("strong", { text: t("kofi.title") }), h("span", { text: t("kofi.text") })]),
       h("a", { class: "btn kofi-btn", href: KOFI_URL, target: "_blank", rel: "noopener" }, [svg(CUP_SVG), t("kofi.button")])
     ]));
-    ft.append(h("div", {}, tAuthor("footer.line1")), h("div", { text: t("footer.line2") }), h("small", { text: t("footer.flags") }));
+    ft.append(h("div", {}, tAuthor("footer.line1")), h("div", { text: t("footer.line2") }),
+      h("div", {}, h("button", { type: "button", class: "patch-link", onclick: () => openPatchNotes(false) }, ["📜 ", t("patch.link")])),
+      h("small", { text: t("footer.flags") }));
     renderDlcButton();
     renderTabs();
     renderView();
@@ -392,6 +554,7 @@
     if (f.climbProof && f.climbProof !== "any") n++;
     if (f.walk && f.walk !== "any") n++;
     if (f.gift) n++;
+    if (f.upd && f.upd !== "any") n++;
     if (f.owned && f.owned !== "any") n++;
     return n;
   }
@@ -600,9 +763,11 @@
       select("climbProof", [["any", t("filter.any")], ["yes", t("val.yes")], ["no", t("val.no")]], t("col.climbProof"))));
     if (has("walk")) panel.appendChild(block(t("filter.walk"),
       select("walk", [["any", t("filter.any")], ["yes", t("val.yes")], ["no", t("val.no")]], t("filter.walk"))));
-    if (has("gift") && animalsOf(cat.id).some(a => a.gift)) panel.appendChild(block("", h("label", { class: "check", title: t("gift.hint") }, [
+    if (has("gift") && animalsOf(cat.id).some(a => a.gift)) panel.appendChild(block("", h("label", { class: "check", title: t("gift.any") }, [
       h("input", { type: "checkbox", checked: !!f.gift, onchange: e => { f.gift = e.target.checked; onFilterChange(cat); } }),
-      giftImg(), t("filter.gift")])));
+      giftImg(null), t("filter.gift")])));
+    if (S.updRelease && animalsOf(cat.id).some(a => a._upd)) panel.appendChild(block(t("filter.upd", { v: S.updRelease.version || fmtDate(S.updRelease.date) }),
+      select("upd", [["any", t("filter.any")], ["new", t("filter.upd.new")], ["changed", t("filter.upd.changed")], ["both", t("filter.upd.both")]], t("filter.upd", { v: "" }))));
     card.appendChild(panel);
     setTimeout(() => updateFilterBadge(cat));
     return card;
@@ -690,6 +855,7 @@
   function renderTable(cat) {
     const wrap = $("tableWrap");
     if (!wrap) return;
+    S.curCat = cat;
     const cs = catState(cat.id);
     const dl = enabledDlcs();
     const inDlc = animalsOf(cat.id).filter(a => dl.indexOf(a.dlc) >= 0);
@@ -787,7 +953,9 @@
         }
         const box = h("span", { class: "nm-box" }, [h("span", { class: "nm", text: nameOf(a) })]);
         if (nameOf(a) !== a.name) td.title = t("detail.germanName") + ": " + a.name;
-        if (a.gift) box.firstChild.appendChild(giftImg(a.giftYear ? " (" + a.giftYear + ")" : ""));
+        if (a.gift) box.firstChild.appendChild(giftImg(a));
+        const rb = ribbonsFor(S.curCat || catOfAnimal(a))[a.id];
+        if (rb) box.firstChild.appendChild(ribbon(rb));
         if (a.sci) box.appendChild(h("span", { class: "sci", text: a.sci }));
         td.appendChild(box);
         return td;
@@ -865,7 +1033,7 @@
 
   /* ---------- Dialog-Helfer ---------- */
   let dlgOnClose = null;
-  function openDialog({ title, sub, tax, body, foot, wide, onClose }) {
+  function openDialog({ title, sub, tax, body, foot, wide, onClose, cls }) {
     const d = $("dlg");
     if (d.open) { dlgOnClose = null; d.close(); }
     $("dlgTitle").innerHTML = "";
@@ -875,6 +1043,7 @@
     $("dlgBody").innerHTML = ""; [].concat(body || []).forEach(n => n && $("dlgBody").appendChild(n));
     $("dlgFoot").innerHTML = ""; [].concat(foot || []).forEach(n => n && $("dlgFoot").appendChild(n));
     d.classList.toggle("wide", !!wide);
+    d.classList.toggle("patch", cls === "patch");
     dlgOnClose = onClose || null;
     d.showModal();
     $("dlgBody").scrollTop = 0;
@@ -970,7 +1139,7 @@
     const badges = h("div", { class: "badges" }, [
       a.status ? statusBadge(a.status, true) : null,
       h("span", { class: "dlc-tag " + a.dlc, text: dlcName(a.dlc) }),
-      a.gift ? h("span", { class: "tag gift-tag" }, [giftImg(), t("gift.hint") + (a.giftYear ? " (" + a.giftYear + ")" : "")]) : null
+      a.gift ? h("span", { class: "tag gift-tag" }, [giftImg(a), giftText(a)]) : null
     ]);
     const types = h("div", { class: "badges" }, (a.types || []).map(ty => {
       const c = S.meta.categories.find(x => x.type === ty);
@@ -1090,7 +1259,7 @@
     }
     foot.push(closeBtn());
     const title = [nameOf(a)];
-    if (a.gift) title.push(giftImg(a.giftYear ? " (" + a.giftYear + ")" : ""));
+    if (a.gift) title.push(giftImg(a));
     /* Systematik: Klasse, Ordnung, Familie, Gattung (Kategorie fett+kursiv, Wert kursiv) */
     const tx = a.taxonomy || {};
     const taxItems = ["class", "order", "family", "genus"].filter(k => tx[k]).map(k =>
